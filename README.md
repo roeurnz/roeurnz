@@ -18,12 +18,6 @@
 
 <sub>React Native · Flutter · Java / Spring Boot · Full-stack development</sub>
 
-### Selected work
-
-[**MyPortfolio**](https://github.com/roeurnz/MyPortfolio) · [**Laravel + Vue + Docker**](https://github.com/roeurnz/deploy-full-stack-laravel-vue-docker) · [**Nuxt Starter**](https://github.com/roeurnz/nuxtjs-v4-tailwind-v4)
-
-[Explore repositories →](https://github.com/roeurnz?tab=repositories)
-
 ### Activity graph
 
 <a href="https://github.com/roeurnz#contribution-activity">
