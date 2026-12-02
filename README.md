@@ -21,7 +21,7 @@
 ### Activity graph
 
 <a href="https://github.com/roeurnz#contribution-activity">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=roeurnz&amp;bg_color=0d1421&amp;color=cbd5e1&amp;line=38bdf8&amp;point=2dd4bf&amp;area=true&amp;area_color=2563eb&amp;hide_border=true&amp;hide_title=true&amp;radius=12&amp;days=31" alt="GitHub activity over the last 31 days"/>
+  <img width="100%" src="./assets/activity.svg" alt="GitHub public contribution activity over the last 31 completed UTC days"/>
 </a>
 
 [View contribution history](https://github.com/roeurnz#contribution-activity)
