@@ -74,12 +74,29 @@ class GraphTests(unittest.TestCase):
         dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
         svg = render(dict.fromkeys(dates, 0))
         self.assertIn("prefers-reduced-motion:reduce", svg)
-        self.assertEqual(svg.count("infinite"), 1)
+        self.assertEqual(svg.count("infinite"), 2)
         self.assertIn(".pulse{animation:pulse 7s ease-in-out infinite}", svg)
         self.assertIn("@media(prefers-reduced-motion:reduce){.pulse{animation:none}}", svg)
         self.assertNotIn(".series{animation", svg)
         self.assertNotIn(".metric0{animation", svg)
         self.assertIn('class="series"', svg)
+        self.assertIn("animation:travel 12s linear infinite", svg)
+        self.assertIn("@media(prefers-reduced-motion:reduce){.flow{animation:none;opacity:0}}", svg)
+
+    def test_trace_preserves_exact_data_geometry(self):
+        from validate_svg import validate
+        dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
+        for values in ([0] * 31, [i % 2 * 227 for i in range(31)]):
+            with self.subTest(values=values):
+                svg = render(dict(zip(dates, values)))
+                root = validate(svg.encode("utf-8"))
+                ns = {"s": "http://www.w3.org/2000/svg"}
+                lines = {node.attrib["class"]: node for node in root.findall(".//s:polyline", ns)}
+                self.assertEqual(lines["series"].attrib["points"], lines["flow halo"].attrib["points"])
+                self.assertEqual(lines["series"].attrib["points"], lines["flow core"].attrib["points"])
+                points = root.findall(".//s:circle[@class='point']/s:title", ns)
+                self.assertEqual([p.text for p in points], [f"{date.isoformat()}: {value}" for date, value in zip(dates, values)])
+                self.assertIn(f"{sum(values):,} contributions", svg)
 
 if __name__ == "__main__":
     unittest.main()

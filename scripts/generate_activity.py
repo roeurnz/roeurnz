@@ -112,6 +112,23 @@ def activity_metrics(values):
     return sum(values), sum(n > 0 for n in values), max(values, default=0)
 
 
+def trace_style(coords):
+    """Animate only a decorative overlay along the exact plotted polyline."""
+    points = [tuple(map(float, pair.split(","))) for pair in coords.split()]
+    length = math.ceil(sum(math.hypot(b[0] - a[0], b[1] - a[1])
+                           for a, b in zip(points, points[1:])))
+    gap = length + 100
+    return (
+        '<style>.flow{opacity:0;stroke-dasharray:50 ' + str(gap) +
+        ';animation:travel 12s linear infinite}'
+        '@keyframes travel{0%{stroke-dashoffset:50;opacity:0}'
+        '5%,95%{opacity:1}100%{stroke-dashoffset:-' + str(length) +
+        ';opacity:0}}'
+        '@media(prefers-color-scheme:light){.flow.core{stroke:#0369a1}.flow.halo{stroke:#0891b2}}'
+        '@media(prefers-reduced-motion:reduce){.flow{animation:none;opacity:0}}</style>'
+    )
+
+
 def render(counts):
     dates = sorted(counts)
     if len(dates) != DAYS or any(b - a != dt.timedelta(days=1) for a, b in zip(dates, dates[1:])):
@@ -130,6 +147,7 @@ def render(counts):
         '<title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>',
         '<desc id="desc">' + html.escape(summary) + '</desc>',
         '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>',
+        trace_style(coords),
         '<style>.bg{fill:#0d1421}.metric{fill:#172235;stroke:#334155}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.grid{stroke:#334155}.point{fill:#2dd4bf}.source{fill:#94a3b8}.pulse{animation:pulse 7s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.85}50%{opacity:.35}}@media(prefers-color-scheme:light){.bg{fill:#f1f5f9}.metric{fill:#e2e8f0;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}.grid{stroke:#94a3b8}.point{fill:#0f766e}.source{fill:#475569}polyline.series{stroke:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" width="1000" height="354" rx="16"/>',
         '<g transform="translate(0 84)" font-family="system-ui,sans-serif" class="muted"><text x="30" y="32" font-size="20" font-weight="bold" class="fg">ACTIVITY / 31 DAYS</text>',
         '<text x="30" y="54" font-size="14">' + html.escape(summary) + '</text>',
@@ -143,6 +161,8 @@ def render(counts):
         parts.append(f'<path class="grid" d="M70 {yy:.2f}H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="{yy+4:.2f}" text-anchor="end" font-size="13">{val}</text>')
     parts.append(f'<polygon class="series" points="70,214 {coords} 960,214" fill="url(#area)"/>')
     parts.append(f'<polyline class="series" points="{coords}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    parts.append(f'<polyline class="flow halo" points="{coords}" fill="none" stroke="#38bdf8" stroke-opacity=".2" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>')
+    parts.append(f'<polyline class="flow core" points="{coords}" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
     for i, n in enumerate(values):
         parts.append(f'<circle cx="{x(i):.2f}" cy="{y(n):.2f}" r="3" class="point" fill="#2dd4bf"><title>{dates[i].isoformat()}: {n}</title></circle>')
     for i in (0, 7, 14, 21, 30):
