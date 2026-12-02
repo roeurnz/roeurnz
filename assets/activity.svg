@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="354" viewBox="0 0 1000 354" role="img" aria-labelledby="title desc">
 <title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>
 <desc id="desc">490 contributions · 2026-11-01 to 2026-12-01</desc>
 <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>
-<rect width="1000" height="270" rx="16" fill="#0d1421"/>
-<g font-family="monospace" fill="#cbd5e1"><text x="30" y="32" font-size="19" font-weight="bold" fill="#f8fafc">ACTIVITY / 31 DAYS</text>
+<style>.bg{fill:#0d1421}.metric{fill:#172235;stroke:#334155}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.pulse{animation:pulse 3s infinite}@keyframes pulse{50%{opacity:.2}}@media(prefers-color-scheme:light){.bg{fill:#f1f5f9}.metric{fill:#e2e8f0;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" width="1000" height="354" rx="16"/>
+<g transform="translate(0 84)" font-family="monospace" class="muted"><text x="30" y="32" font-size="19" font-weight="bold" class="fg">ACTIVITY / 31 DAYS</text>
 <text x="30" y="54" font-size="12">490 contributions · 2026-11-01 to 2026-12-01</text>
+<g font-family="monospace" transform="translate(30 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="11">CONTRIBUTIONS</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">490</text></g>
+<g font-family="monospace" transform="translate(348 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="11">ACTIVE DAYS</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">7/31</text></g>
+<g font-family="monospace" transform="translate(666 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="11">PEAK DAY</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">227</text></g>
 <path d="M70 214.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="218.00" text-anchor="end" font-size="11">0</text>
 <path d="M70 178.50H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="182.50" text-anchor="end" font-size="11">57</text>
 <path d="M70 143.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="147.00" text-anchor="end" font-size="11">114</text>
@@ -49,4 +52,4 @@
 <text x="693.00" y="240" text-anchor="middle" font-size="11">Nov 22</text>
 <text x="960.00" y="240" text-anchor="middle" font-size="11">Dec 01</text>
 <text x="970" y="259" text-anchor="end" font-size="10" fill="#94a3b8">GITHUB CALENDAR · ICT (UTC+7) WINDOW</text></g>
-<circle cx="960.00" cy="210.26" r="5" fill="none" stroke="#67e8f9"><animate attributeName="r" values="5;9;5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></circle></svg>
+<circle class="pulse" transform="translate(0 84)" cx="960.00" cy="210.26" r="6" fill="none" stroke="#0891b2"/></svg>
