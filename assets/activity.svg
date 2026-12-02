@@ -6,8 +6,8 @@
 <g transform="translate(0 84)" font-family="system-ui,sans-serif" class="muted"><text x="30" y="32" font-size="20" font-weight="bold" class="fg">ACTIVITY / 31 DAYS</text>
 <text x="30" y="54" font-size="14">490 contributions · 2026-11-01 to 2026-12-01</text>
 <g class="metric0" font-family="system-ui,sans-serif" transform="translate(30 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">CONTRIBUTIONS</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">490</text></g>
-<g class="metric1" font-family="system-ui,sans-serif" transform="translate(348 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">ACTIVE DAYS</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">7/31</text></g>
-<g class="metric2" font-family="system-ui,sans-serif" transform="translate(666 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">PEAK DAY</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">227</text></g>
+<g class="metric1" font-family="system-ui,sans-serif" transform="translate(348 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">ACTIVE DAYS</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">7/31</text></g>
+<g class="metric2" font-family="system-ui,sans-serif" transform="translate(666 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">PEAK DAY</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">227</text></g>
 <path class="grid" d="M70 214.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="218.00" text-anchor="end" font-size="13">0</text>
 <path class="grid" d="M70 178.50H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="182.50" text-anchor="end" font-size="13">57</text>
 <path class="grid" d="M70 143.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="147.00" text-anchor="end" font-size="13">114</text>
