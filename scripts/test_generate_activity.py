@@ -74,7 +74,11 @@ class GraphTests(unittest.TestCase):
         dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
         svg = render(dict.fromkeys(dates, 0))
         self.assertIn("prefers-reduced-motion:reduce", svg)
-        self.assertNotIn("infinite", svg)
+        self.assertEqual(svg.count("infinite"), 1)
+        self.assertIn(".pulse{animation:pulse 7s ease-in-out infinite}", svg)
+        self.assertIn("@media(prefers-reduced-motion:reduce){.pulse{animation:none}}", svg)
+        self.assertNotIn(".series{animation", svg)
+        self.assertNotIn(".metric0{animation", svg)
         self.assertIn('class="series"', svg)
 
 if __name__ == "__main__":
