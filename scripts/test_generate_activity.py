@@ -22,5 +22,32 @@ class GraphTests(unittest.TestCase):
         date = dt.date(2026, 1, 1)
         self.assertEqual(parse_calendar('<rect data-date="2026-01-01" data-count="42"/>', [date])[date], 42)
 
+    def test_conflicting_cells(self):
+        date = dt.date(2026, 1, 1)
+        with self.assertRaises(ValueError):
+            parse_calendar('<td data-date="2026-01-01" data-count="1"></td><td data-date="2026-01-01" data-count="2"></td>', [date])
+
+    def test_invalid_label(self):
+        date = dt.date(2026, 1, 1)
+        with self.assertRaises(ValueError):
+            parse_calendar('<td id="a" data-date="2026-01-01"></td>', [date])
+
+    def test_zero_graph(self):
+        dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
+        counts = dict.fromkeys(dates, 0)
+        svg = render(counts)
+        ET.fromstring(svg)
+        self.assertIn("0 contributions", svg)
+        self.assertEqual(svg, render(dict(reversed(list(counts.items())))))
+
+    def test_invalid_graph(self):
+        with self.assertRaises(ValueError):
+            render({dt.date(2026, 1, 1): 1})
+        dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
+        counts = dict.fromkeys(dates, 0)
+        counts[dates[0]] = -1
+        with self.assertRaises(ValueError):
+            render(counts)
+
 if __name__ == "__main__":
     unittest.main()
