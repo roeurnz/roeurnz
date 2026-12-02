@@ -14,7 +14,7 @@ from validate_svg import validate
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "assets/toolkit/badges.json"
 OUTPUT = ROOT / "assets/toolkit/badges"
-COMMON_CSS = ".pill{fill:#111e30;stroke:#344a60}.label{fill:#e2e8f0}.logo,.detail{transform-origin:22px 19px}.detail{opacity:0;stroke-opacity:1;fill-opacity:1}.detail path,.detail circle{stroke-opacity:1;fill-opacity:1}"
+COMMON_CSS = ".pill{fill:#101b29;stroke:#304357}.label{fill:#e2e8f0}.logo,.detail{transform-origin:22px 19px}.detail{opacity:0;stroke-opacity:1;fill-opacity:1}.detail path,.detail circle{stroke-opacity:1;fill-opacity:1}"
 
 
 def load_badges():
@@ -31,6 +31,8 @@ def load_badges():
             raise ValueError("Unexpected motion type")
         if b["lightPaint"] not in ("fill", "stroke") or not re.fullmatch(r"#[0-9a-f]{6}", b["light"]):
             raise ValueError("Unexpected paint")
+        if type(b["width"]) is not int or not 60 <= b["width"] <= 160:
+            raise ValueError("Unexpected badge width")
     return badges
 
 
@@ -43,20 +45,21 @@ def render_badge(b):
     detail_paint = "stroke" if 'fill="none"' in b["detail"] else "fill"
     css = (
         COMMON_CSS + motion +
-        "@media(prefers-color-scheme:light){.pill{fill:#f1f5f9;stroke:#cbd5e1}.label{fill:#0f172a}.logo path{" +
+        "@media(prefers-color-scheme:light){.pill{fill:#f8fafc;stroke:#cbd5e1}.label{fill:#0f172a}.logo path{" +
         b["lightPaint"] + ":" + b["light"] + "}.detail path,.detail circle{" +
         detail_paint + ":" + b["light"] + "}}"
         "@media(prefers-reduced-motion:reduce){.logo,.detail{animation:none}.detail{opacity:0}}"
     )
     label = html.escape(b["label"])
-    font = 14 if b["label"] == "GitHub Actions" else 16
+    font = 13 if b["label"] == "GitHub Actions" else 14
+    width = b["width"]
     detail = '<g class="detail">' + b["detail"] + "</g>" if b["detail"] else ""
     result = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="42" viewBox="0 0 160 42" role="img" aria-labelledby="title">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="36" viewBox="0 0 {width} 36" role="img" aria-labelledby="title">'
         '<title id="title">' + label + '</title><style>' + css + '</style>'
-        '<rect class="pill" x=".5" y=".5" width="159" height="41" rx="20.5"/>'
-        '<g transform="translate(1 2)"><g class="logo">' + b["geometry"] + '</g>' + detail + '</g>'
-        '<text class="label" x="43" y="26" font-family="system-ui,sans-serif" font-size="' +
+        f'<rect class="pill" x=".5" y=".5" width="{width-1}" height="35" rx="8"/>'
+        '<g transform="translate(-2 -1)"><g class="logo">' + b["geometry"] + '</g>' + detail + '</g>'
+        '<text class="label" x="36" y="23" font-family="system-ui,sans-serif" font-size="' +
         str(font) + '" font-weight="600">' + label + '</text></svg>\n'
     )
     validate(result.encode("utf-8"))

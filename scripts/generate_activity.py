@@ -143,14 +143,14 @@ def render(counts):
     total, active, peak = activity_metrics(values)
     summary = f"{total:,} contributions · {dates[0].isoformat()} to {dates[-1].isoformat()}"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="354" viewBox="0 0 1000 354" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">',
         '<title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>',
         '<desc id="desc">' + html.escape(summary) + '</desc>',
         '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>',
         trace_style(coords),
-        '<style>.bg{fill:#0d1421}.metric{fill:#172235;stroke:#334155}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.grid{stroke:#334155}.point{fill:#2dd4bf}.source{fill:#94a3b8}.pulse{animation:pulse 7s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.85}50%{opacity:.35}}@media(prefers-color-scheme:light){.bg{fill:#f1f5f9}.metric{fill:#e2e8f0;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}.grid{stroke:#94a3b8}.point{fill:#0f766e}.source{fill:#475569}polyline.series{stroke:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" width="1000" height="354" rx="16"/>',
-        '<g transform="translate(0 84)" font-family="system-ui,sans-serif" class="muted"><text x="30" y="32" font-size="20" font-weight="bold" class="fg">ACTIVITY / 31 DAYS</text>',
-        '<text x="30" y="54" font-size="14">' + html.escape(summary) + '</text>',
+        '<style>.bg{fill:#0b1420;stroke:#304357}.metric{fill:#101b29;stroke:#304357}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.grid{stroke:#334155}.point{fill:#2dd4bf}.source{fill:#94a3b8}.day-off{fill:#1e293b;stroke:#334155}.day-on{fill:#0e7490;stroke:#38bdf8}.pulse{animation:pulse 7s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.85}50%{opacity:.35}}@media(prefers-color-scheme:light){.bg{fill:#f8fafc;stroke:#cbd5e1}.metric{fill:#fff;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}.grid{stroke:#94a3b8}.point{fill:#0f766e}.source{fill:#475569}.day-off{fill:#e2e8f0;stroke:#cbd5e1}.day-on{fill:#0891b2;stroke:#0e7490}polyline.series{stroke:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" x=".5" y=".5" width="999" height="439" rx="16"/>',
+        '<g font-family="system-ui,sans-serif"><text class="fg" x="30" y="32" font-size="23" font-weight="700">Contribution activity</text><text class="source" x="970" y="30" text-anchor="end" font-size="12" font-weight="600">31 DAYS · ICT (UTC+7)</text><text class="muted" x="30" y="51" font-size="14">' + html.escape(f"{dates[0].isoformat()} — {dates[-1].isoformat()}") + '</text></g>',
+        '<g transform="translate(0 128)" font-family="system-ui,sans-serif" class="muted"><text x="30" y="36" font-size="17" font-weight="600" class="fg">Daily contributions</text>',
     ]
     for i, (label, value) in enumerate((("CONTRIBUTIONS", f"{total:,}"), ("ACTIVE DAYS", f"{active}/31"), ("PEAK DAY", f"{peak:,}"))):
         mx = 30 + i * 318
@@ -167,8 +167,12 @@ def render(counts):
         parts.append(f'<circle cx="{x(i):.2f}" cy="{y(n):.2f}" r="3" class="point" fill="#2dd4bf"><title>{dates[i].isoformat()}: {n}</title></circle>')
     for i in (0, 7, 14, 21, 30):
         parts.append(f'<text x="{x(i):.2f}" y="240" text-anchor="middle" font-size="13">{dates[i].strftime("%b %d")}</text>')
-    parts.append('<text x="970" y="259" text-anchor="end" font-size="12" class="source" fill="#94a3b8">GITHUB CALENDAR · ICT (UTC+7) WINDOW</text></g>')
-    parts.append(f'<circle class="pulse" transform="translate(0 84)" cx="{x(30):.2f}" cy="{y(values[-1]):.2f}" r="6" fill="none" stroke="#0891b2"/></svg>')
+    parts.append('<text x="70" y="260" font-size="12" font-weight="600" class="source">DAILY PRESENCE</text><text x="960" y="260" text-anchor="end" font-size="12" class="source">Filled = contribution day</text>')
+    for i, (date, n) in enumerate(zip(dates, values)):
+        state = "day-on" if n > 0 else "day-off"
+        parts.append(f'<rect class="{state}" x="{70 + i * 890 / 31:.2f}" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: {date.isoformat()}: {n}</title></rect>')
+    parts.append('<text x="970" y="298" text-anchor="end" font-size="12" class="source">GITHUB PUBLIC CALENDAR · ICT DATE WINDOW</text></g>')
+    parts.append(f'<circle class="pulse" transform="translate(0 128)" cx="{x(30):.2f}" cy="{y(values[-1]):.2f}" r="6" fill="none" stroke="#0891b2"/></svg>')
     return "\n".join(parts) + "\n"
 
 def main():

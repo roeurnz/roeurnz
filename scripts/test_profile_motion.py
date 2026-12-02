@@ -39,7 +39,7 @@ class ProfileMotionTests(unittest.TestCase):
                 validate(path.read_bytes())
 
     def test_continuous_motion_respects_reduced_motion(self):
-        for name in ("profile-hero-v10.svg", "engineering-intro-v10.svg",
+        for name in ("profile-hero-v13.svg", "engineering-intro-v13.svg",
                      "activity.svg"):
             with self.subTest(asset=name):
                 data = (ROOT / "assets" / name).read_text(encoding="utf-8")
@@ -54,7 +54,8 @@ class ProfileMotionTests(unittest.TestCase):
         controls = load_controls()
         images = [i for i in parser.images if i["src"].startswith(("./assets/contact/motion/", "./assets/domains/motion/"))]
         self.assertEqual([i["src"] for i in images], ["./" + relative_path(b).as_posix() for b in controls])
-        self.assertEqual([i["alt"] for i in images], [b["label"] for b in controls])
+        self.assertEqual([i["alt"] for i in images], [b["label"] if b["section"] == "contact" else b["label"] + " — " + b["subtitle"] for b in controls])
+        self.assertEqual([i["width"] for i in images], ["140" if b["section"] == "contact" else "232" for b in controls])
         for b in controls:
             with self.subTest(control=b["slug"]):
                 path = ROOT / relative_path(b)
@@ -76,6 +77,7 @@ class ProfileMotionTests(unittest.TestCase):
         self.assertEqual([image["src"] for image in active],
                          [prefix + b["slug"] + ".svg" for b in badges])
         self.assertEqual([image["alt"] for image in active], [b["label"] for b in badges])
+        self.assertEqual([image["width"] for image in active], [str(b["width"]) for b in badges])
         self.assertEqual(len({b["effect"] for b in badges}), 23)
         directory = ROOT / "assets/toolkit/badges"
         self.assertEqual({p.name for p in directory.glob("*.svg")},

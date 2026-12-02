@@ -8,19 +8,24 @@ Build with purpose. Engineer for reliability.
 
 ## Engineering domains
 
-Mobile · Web · Backend · Architecture · Cloud & DevOps · AI research interests
+- Mobile — native & cross-platform
+- Web — interfaces & experiences
+- Backend — APIs & services
+- Architecture — modular system design
+- Cloud & DevOps — infrastructure & delivery
+- AI research interests — learning & exploration
 
 ERP & business systems · Exploring language models and distributed systems
 
 ## Engineering toolkit
 
-React Native · Flutter · Dart · Java · TypeScript · JavaScript
+**Mobile engineering:** React Native · Flutter · Dart · Java
 
-React · Next.js · Vue · Nuxt · Tailwind · Node.js
+**Web engineering:** TypeScript · JavaScript · React · Next.js · Vue · Nuxt · Tailwind
 
-Spring Boot · Laravel · PHP · Python · PostgreSQL · MongoDB
+**Backend & data:** Node.js · Spring Boot · Laravel · PHP · Python · PostgreSQL · MongoDB
 
-Docker · Kubernetes · AWS · Git · GitHub Actions
+**Cloud & delivery:** Docker · Kubernetes · AWS · Git · GitHub Actions
 
 ## Engineering activity
 

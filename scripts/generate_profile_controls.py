@@ -33,30 +33,38 @@ def relative_path(b):
 
 def render_control(b):
     contact = b["section"] == "contact"
-    width, height = (152, 44) if contact else (172, 46)
-    font = 14 if b["slug"] == "cloud-devops" else 16
+    width, height = (152, 44) if contact else (232, 65)
+    font = 15 if contact else 17
     primary, hidden = b.get("primary", False), b.get("hidden", False)
-    css = ".bg{fill:#111e30;stroke:#344a60}.label{fill:#e2e8f0}.icon{stroke:#67e8f9}"
+    css = ".bg{fill:#101b29;stroke:#304357}.label{fill:#e2e8f0}.sub{fill:#94a3b8}.icon{stroke:#67e8f9}.well{fill:#172d40;stroke:#365469}.arrow{stroke:#94a3b8}"
     if primary:
-        css += ".bg{fill:#075985;stroke:#38bdf8}.label{fill:#fff}.icon{stroke:#e0f2fe}"
+        css += ".bg{fill:#075985;stroke:#38bdf8}.label{fill:#fff}.icon,.arrow{stroke:#e0f2fe}.well{fill:#0c4a6e;stroke:#7dd3fc}"
     css += (
         ".motion{transform-origin:" + b["origin"] + ";" + ("opacity:0;" if hidden else "") +
         "animation:" + b["effect"] + " " + b["duration"] + " " + b["delay"] +
         " ease-in-out infinite}@keyframes " + b["effect"] + "{" + b["frames"] + "}"
-        "@media(prefers-color-scheme:light){.bg{fill:" + ("#075985" if primary else "#f1f5f9") +
+        "@media(prefers-color-scheme:light){.bg{fill:" + ("#075985" if primary else "#f8fafc") +
         ";stroke:" + ("#0369a1" if primary else "#cbd5e1") + "}.label{fill:" +
-        ("#fff" if primary else "#0f172a") + "}.icon{stroke:" +
-        ("#e0f2fe" if primary else "#0369a1") + "}}"
+        ("#fff" if primary else "#0f172a") + "}.sub{fill:#475569}.icon{stroke:" +
+        ("#e0f2fe" if primary else "#0369a1") + "}.well{fill:" +
+        ("#0c4a6e" if primary else "#e0f2fe") + ";stroke:" +
+        ("#7dd3fc" if primary else "#bae6fd") + "}.arrow{stroke:" +
+        ("#e0f2fe" if primary else "#475569") + "}}"
         "@media(prefers-reduced-motion:reduce){.motion{animation:none" +
         (";opacity:0" if hidden else "") + "}}"
     )
     label = html.escape(b["label"])
+    well = "" if contact else '<rect class="well" x="10" y="11" width="43" height="43" rx="10"/>'
+    transform = "translate(12 8) scale(.875)" if contact else "translate(15 16)"
+    extra = ('<path class="arrow" d="M132 19L136 23L132 27" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+             if contact else f'<text class="sub" x="64" y="47" font-family="system-ui,sans-serif" font-size="12">{html.escape(b["subtitle"])}</text>')
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">'
         f'<title id="title">{label}</title><style>{css}</style>'
         f'<rect class="bg" x=".5" y=".5" width="{width-1}" height="{height-1}" rx="10"/>'
-        f'<g class="icon" transform="translate(11 {6 if contact else 7})" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-        + b["icon"] + f'</g><text class="label" x="49" y="{28 if contact else 29}" font-family="system-ui,sans-serif" font-size="{font}" font-weight="600">{label}</text></svg>\n'
+        + well + f'<g class="icon" transform="{transform}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        + b["icon"] + f'</g><text class="label" x="{44 if contact else 64}" y="{27 if contact else 28}" font-family="system-ui,sans-serif" font-size="{font}" font-weight="600">{label}</text>'
+        + extra + '</svg>\n'
     )
     validate(svg.encode("utf-8"))
     return svg

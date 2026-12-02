@@ -98,5 +98,18 @@ class GraphTests(unittest.TestCase):
                 self.assertEqual([p.text for p in points], [f"{date.isoformat()}: {value}" for date, value in zip(dates, values)])
                 self.assertIn(f"{sum(values):,} contributions", svg)
 
+    def test_daily_presence_strip_matches_source_counts(self):
+        from validate_svg import validate
+        dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
+        for values in ([0] * 31, [i % 3 for i in range(31)], [1000000] * 31):
+            with self.subTest(values=values):
+                root = validate(render(dict(zip(dates, values))).encode("utf-8"))
+                ns = {"s": "http://www.w3.org/2000/svg"}
+                strip = [e for e in root.findall(".//s:rect", ns) if e.get("class") in ("day-on", "day-off")]
+                self.assertEqual(len(strip), 31)
+                self.assertEqual(sum(e.get("class") == "day-on" for e in strip), sum(n > 0 for n in values))
+                self.assertEqual([e.find("s:title", ns).text for e in strip], [f"Daily presence: {day.isoformat()}: {n}" for day, n in zip(dates, values)])
+                self.assertEqual(root.get("viewBox"), "0 0 1000 440")
+
 if __name__ == "__main__":
     unittest.main()
