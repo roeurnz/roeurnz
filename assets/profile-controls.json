@@ -1,0 +1,113 @@
+[
+  {
+    "section": "contact",
+    "slug": "portfolio",
+    "label": "Portfolio",
+    "effect": "meridian",
+    "duration": "9s",
+    "delay": "-1s",
+    "primary": true,
+    "icon": "<circle cx=\"16\" cy=\"16\" r=\"11\"/><ellipse class=\"motion\" cx=\"16\" cy=\"16\" rx=\"5\" ry=\"11\"/><path d=\"M5 16H27\"/>",
+    "frames": "0%,100%{transform:scaleX(1)}50%{transform:scaleX(.18)}",
+    "origin": "16px 16px",
+    "href": "https://www.roeurnz.com"
+  },
+  {
+    "section": "contact",
+    "slug": "linkedin",
+    "label": "LinkedIn",
+    "effect": "connect",
+    "duration": "8s",
+    "delay": "-3s",
+    "icon": "<rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" rx=\"4\"/><path d=\"M10 14V22M10 10H10.1M15 22V14M15 17A4 4 0 0 1 23 17V22\"/><circle class=\"motion\" cx=\"10\" cy=\"10\" r=\"3\" fill=\"none\"/>",
+    "frames": "0%,65%,100%{opacity:0;transform:scale(.7)}78%{opacity:.9;transform:scale(1.1)}92%{opacity:0;transform:scale(1.7)}",
+    "origin": "10px 10px",
+    "hidden": true,
+    "href": "https://linkedin.com/in/roeurnkaki"
+  },
+  {
+    "section": "contact",
+    "slug": "email",
+    "label": "Email",
+    "effect": "dispatch",
+    "duration": "8.5s",
+    "delay": "-5s",
+    "icon": "<rect x=\"4\" y=\"7\" width=\"24\" height=\"18\" rx=\"3\"/><path d=\"M5 9L16 17L27 9\"/><path class=\"motion\" d=\"M19 5L24 3L22 8\" stroke-linejoin=\"round\"/>",
+    "frames": "0%,60%,100%{opacity:0;transform:translate(0,0)}72%{opacity:1;transform:translate(0,0)}91%{opacity:0;transform:translate(5px,-3px)}",
+    "origin": "22px 5px",
+    "hidden": true,
+    "href": "mailto:contact@roeurnz.com"
+  },
+  {
+    "section": "domains",
+    "slug": "mobile",
+    "label": "Mobile",
+    "effect": "screen-scan",
+    "duration": "7s",
+    "delay": "-2s",
+    "icon": "<rect x=\"8\" y=\"3\" width=\"16\" height=\"26\" rx=\"3\"/><path d=\"M13 25H19\"/><path class=\"motion\" d=\"M11 8H21\"/>",
+    "frames": "0%,45%,100%{opacity:0;transform:translateY(0)}54%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(11px)}94%{opacity:0;transform:translateY(11px)}",
+    "origin": "16px 8px",
+    "hidden": true
+  },
+  {
+    "section": "domains",
+    "slug": "web",
+    "label": "Web",
+    "effect": "page-load",
+    "duration": "8s",
+    "delay": "-3.5s",
+    "icon": "<rect x=\"3\" y=\"5\" width=\"26\" height=\"22\" rx=\"3\"/><path d=\"M3 12H29M7 8.5H7.2M11 8.5H11.2\"/><path d=\"M8 17H24M8 22H19\" stroke-opacity=\".35\"/><path class=\"motion\" d=\"M8 17H24\"/>",
+    "frames": "0%,56%,100%{opacity:0;transform:scaleX(.05)}64%{opacity:1}85%{opacity:1;transform:scaleX(1)}95%{opacity:0;transform:scaleX(1)}",
+    "origin": "8px 17px",
+    "hidden": true
+  },
+  {
+    "section": "domains",
+    "slug": "backend",
+    "label": "Backend",
+    "effect": "server-io",
+    "duration": "9s",
+    "delay": "-4s",
+    "icon": "<rect x=\"4\" y=\"4\" width=\"24\" height=\"10\" rx=\"2\"/><rect x=\"4\" y=\"18\" width=\"24\" height=\"10\" rx=\"2\"/><path d=\"M12 9H23M12 23H23\" stroke-opacity=\".45\"/><circle cx=\"8\" cy=\"9\" r=\"1\" fill=\"none\"/><circle cx=\"8\" cy=\"23\" r=\"1\" fill=\"none\"/><circle class=\"motion\" cx=\"8\" cy=\"9\" r=\"2\" fill=\"none\"/>",
+    "frames": "0%,52%,100%{opacity:0;transform:translateY(0)}60%,68%{opacity:1;transform:translateY(0)}72%{opacity:0;transform:translateY(0)}78%,89%{opacity:1;transform:translateY(14px)}94%{opacity:0;transform:translateY(14px)}",
+    "origin": "8px 9px",
+    "hidden": true
+  },
+  {
+    "section": "domains",
+    "slug": "architecture",
+    "label": "Architecture",
+    "effect": "route-flow",
+    "duration": "10s",
+    "delay": "-1.5s",
+    "icon": "<rect x=\"12\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"4\" y=\"22\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"20\" y=\"22\" width=\"8\" height=\"8\" rx=\"1\"/><path d=\"M16 10V16H8V22M16 16H24V22\"/><circle class=\"motion\" cx=\"16\" cy=\"10\" r=\"1.7\" fill=\"none\"/>",
+    "frames": "0%,58%,100%{opacity:0;transform:translate(0,0)}63%{opacity:1;transform:translate(0,0)}72%{opacity:1;transform:translate(0,6px)}82%{opacity:1;transform:translate(8px,6px)}91%{opacity:1;transform:translate(8px,12px)}97%{opacity:0;transform:translate(8px,12px)}",
+    "origin": "16px 10px",
+    "hidden": true
+  },
+  {
+    "section": "domains",
+    "slug": "cloud-devops",
+    "label": "Cloud & DevOps",
+    "effect": "deploy",
+    "duration": "9.5s",
+    "delay": "-6s",
+    "icon": "<path d=\"M9 25H24A6 6 0 0 0 24 13A9 9 0 0 0 7 11A7 7 0 0 0 9 25Z\"/><path class=\"motion\" d=\"M16 22V14M12.5 17.5L16 14L19.5 17.5\"/>",
+    "frames": "0%,53%,100%{opacity:0;transform:translateY(3px)}62%{opacity:1;transform:translateY(3px)}86%{opacity:1;transform:translateY(-2px)}95%{opacity:0;transform:translateY(-2px)}",
+    "origin": "16px 18px",
+    "hidden": true
+  },
+  {
+    "section": "domains",
+    "slug": "ai-research",
+    "label": "AI research",
+    "effect": "inference",
+    "duration": "11s",
+    "delay": "-7s",
+    "icon": "<rect x=\"8\" y=\"8\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M12 2V8M20 2V8M12 24V30M20 24V30M2 12H8M2 20H8M24 12H30M24 20H30\"/><rect x=\"12\" y=\"12\" width=\"8\" height=\"8\" rx=\"1\" stroke-opacity=\".4\"/><rect class=\"motion\" x=\"12\" y=\"12\" width=\"8\" height=\"8\" rx=\"1\"/>",
+    "frames": "0%,62%,100%{opacity:0;transform:scale(.7)}74%{opacity:1;transform:scale(1)}88%{opacity:.6;transform:scale(1.35)}96%{opacity:0;transform:scale(1.35)}",
+    "origin": "16px 16px",
+    "hidden": true
+  }
+]

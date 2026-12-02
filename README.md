@@ -4,11 +4,11 @@
 
 <img src="./assets/engineering-intro-v10.svg" width="82%" alt="Build with purpose. Engineer for reliability."/>
 
-<a href="https://www.roeurnz.com"><img src="./assets/contact/portfolio-primary.svg" width="140" height="41" alt="Portfolio"/></a> &nbsp; <a href="https://linkedin.com/in/roeurnkaki"><img src="./assets/contact/linkedin.svg" width="140" height="41" alt="LinkedIn"/></a> &nbsp; <a href="mailto:contact@roeurnz.com"><img src="./assets/contact/email.svg" width="140" height="41" alt="Email"/></a>
+<a href="https://www.roeurnz.com"><img src="./assets/contact/motion/portfolio.svg" width="140" alt="Portfolio"/></a> &nbsp; <a href="https://linkedin.com/in/roeurnkaki"><img src="./assets/contact/motion/linkedin.svg" width="140" alt="LinkedIn"/></a> &nbsp; <a href="mailto:contact@roeurnz.com"><img src="./assets/contact/motion/email.svg" width="140" alt="Email"/></a>
 
 ### Engineering domains
 
-<img src="./assets/engineering-domains-v10.svg" width="100%" alt="Mobile, web, backend, architecture, cloud and DevOps, and AI research interests"/>
+<img src="./assets/domains/motion/mobile.svg" width="120" alt="Mobile"/> <img src="./assets/domains/motion/web.svg" width="120" alt="Web"/> <img src="./assets/domains/motion/backend.svg" width="120" alt="Backend"/> <img src="./assets/domains/motion/architecture.svg" width="120" alt="Architecture"/> <img src="./assets/domains/motion/cloud-devops.svg" width="120" alt="Cloud &amp; DevOps"/> <img src="./assets/domains/motion/ai-research.svg" width="120" alt="AI research"/>
 
 <sub>ERP &amp; business systems · Exploring language models and distributed systems</sub>
 

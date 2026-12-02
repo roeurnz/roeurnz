@@ -5,6 +5,7 @@ import unittest
 
 from validate_svg import validate
 from generate_toolkit import load_badges, render_badge
+from generate_profile_controls import load_controls, render_control, relative_path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,8 +27,8 @@ class ProfileMotionTests(unittest.TestCase):
     def test_active_assets_are_local_valid_and_described(self):
         parser = Images()
         parser.feed((ROOT / "README.md").read_text(encoding="utf-8"))
-        self.assertEqual(len(parser.images), 30)
-        self.assertEqual(len({image['src'] for image in parser.images}), 30)
+        self.assertEqual(len(parser.images), 35)
+        self.assertEqual(len({image['src'] for image in parser.images}), 35)
         for image in parser.images:
             with self.subTest(src=image.get("src")):
                 src = image["src"]
@@ -39,13 +40,32 @@ class ProfileMotionTests(unittest.TestCase):
 
     def test_continuous_motion_respects_reduced_motion(self):
         for name in ("profile-hero-v10.svg", "engineering-intro-v10.svg",
-                     "engineering-domains-v10.svg",
                      "activity.svg"):
             with self.subTest(asset=name):
                 data = (ROOT / "assets" / name).read_text(encoding="utf-8")
                 self.assertIn("infinite", data)
                 self.assertIn("prefers-reduced-motion:reduce", data)
                 self.assertIn("animation:none", data)
+
+    def test_independent_profile_controls(self):
+        parser = Images()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        parser.feed(readme)
+        controls = load_controls()
+        images = [i for i in parser.images if i["src"].startswith(("./assets/contact/motion/", "./assets/domains/motion/"))]
+        self.assertEqual([i["src"] for i in images], ["./" + relative_path(b).as_posix() for b in controls])
+        self.assertEqual([i["alt"] for i in images], [b["label"] for b in controls])
+        for b in controls:
+            with self.subTest(control=b["slug"]):
+                path = ROOT / relative_path(b)
+                self.assertFalse(path.is_symlink())
+                data = path.read_text(encoding="utf-8")
+                self.assertEqual(data, render_control(b))
+                self.assertIn("@keyframes " + b["effect"] + "{", data)
+                self.assertIn(" infinite}", data)
+                self.assertIn("@media(prefers-reduced-motion:reduce){.motion{animation:none", data)
+                if b["section"] == "contact":
+                    self.assertIn('<a href="' + b["href"] + '"><img src="./' + relative_path(b).as_posix() + '"', readme)
 
     def test_individual_badges_match_manifest(self):
         parser = Images()
