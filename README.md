@@ -14,9 +14,7 @@
 
 ### Engineering toolkit
 
-<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,nuxtjs,tailwind,flutter,dart,java,spring&amp;perline=11" alt="TypeScript, JavaScript, React, Next.js, Vue, Nuxt, Tailwind CSS, Flutter, Dart, Java, Spring Boot"/>
-
-<img src="https://skillicons.dev/icons?i=nodejs,laravel,php,py,postgres,mongodb,docker,kubernetes,aws,git,githubactions&amp;perline=11" alt="Node.js, Laravel, PHP, Python, PostgreSQL, MongoDB, Docker, Kubernetes, AWS, Git and GitHub Actions"/>
+<img src="./assets/toolkit-local.svg" width="100%" alt="TypeScript, JavaScript, React, Next.js, Vue, Nuxt, Tailwind CSS, Flutter, Dart, Java, Spring Boot, Node.js, Laravel, PHP, Python, PostgreSQL, MongoDB, Docker, Kubernetes, AWS, Git, GitHub Actions"/>
 
 <sub>React Native · Flutter · Java / Spring Boot · Full-stack development</sub>
 

@@ -8,7 +8,7 @@ import re
 import math
 import time
 import tempfile
-import xml.etree.ElementTree as ET
+from validate_svg import validate
 import urllib.error
 import urllib.request
 import urllib.parse
@@ -154,7 +154,7 @@ def render(counts):
 def main():
     dates = activity_dates(dt.datetime.now(dt.timezone.utc))
     svg = render(fetch(dates))
-    ET.fromstring(svg)
+    validate(svg.encode("utf-8"))
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT.parent, delete=False) as stream:

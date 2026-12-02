@@ -7,8 +7,9 @@ on:
   push:
     branches: [master]
     paths:
-      - 'scripts/generate_activity.py'
-      - 'scripts/test_generate_activity.py'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'README.md'
       - '.github/workflows/profile-activity.yml'
 
 permissions:
@@ -19,30 +20,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  generate:
+    if: github.repository == 'roeurnz/roeurnz' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test and validate repository assets
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 scripts/validate_svg.py assets/*.svg assets/contact/*.svg
+      - name: Generate and validate activity
+        run: |
+          python3 scripts/generate_activity.py
+          python3 scripts/validate_svg.py assets/activity.svg
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-activity
+          path: assets/activity.svg
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: generate
     if: github.repository == 'roeurnz/roeurnz' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Test generator
-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - name: Generate graph from GitHub public calendar
-        run: python3 scripts/generate_activity.py
-      - name: Validate SVG
-        run: python3 -c "import xml.etree.ElementTree as E; E.parse('assets/activity.svg')"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-activity
+          path: ${{ runner.temp }}/profile-activity
+          digest-mismatch: error
+      - name: Independently validate artifact
+        run: |
+          test "$(find "$RUNNER_TEMP/profile-activity" -mindepth 1 | wc -l)" -eq 1
+          python3 scripts/validate_svg.py "$RUNNER_TEMP/profile-activity/activity.svg"
       - name: Publish changed graph only
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          install -m 644 "$RUNNER_TEMP/profile-activity/activity.svg" assets/activity.svg
           git add -- assets/activity.svg
           test "$(git diff --cached --name-only)" = assets/activity.svg || git diff --cached --quiet
           if git diff --cached --quiet; then exit 0; fi
@@ -55,7 +84,7 @@ jobs:
           for attempt in 1 2 3; do
             auth_git fetch --no-tags origin refs/heads/master:refs/remotes/origin/master
             # Do not publish output from obsolete generator or workflow code.
-            if ! git diff --quiet HEAD origin/master -- scripts/generate_activity.py scripts/test_generate_activity.py .github/workflows/profile-activity.yml; then
+            if ! git diff --quiet HEAD origin/master -- scripts .github/workflows/profile-activity.yml; then
               echo "::notice::Implementation changed; a newer workflow must publish."
               exit 1
             fi
