@@ -21,7 +21,7 @@
 ### Activity graph
 
 <a href="https://github.com/roeurnz#contribution-activity">
-  <img width="100%" src="./assets/activity.svg" alt="GitHub public contribution activity over the last 31 completed UTC days"/>
+  <img width="100%" src="./assets/activity.svg" alt="GitHub public contribution activity over the 31 GitHub calendar dates selected using Cambodia time (UTC+7)"/>
 </a>
 
 [View contribution history](https://github.com/roeurnz#contribution-activity)

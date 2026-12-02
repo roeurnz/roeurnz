@@ -1,10 +1,13 @@
 # Profile activity graph — operational standard
 
 ## Data and trust boundary
-The graph reads GitHub's public contribution calendar for the last 31 completed UTC dates. Counts are public-calendar contributions, not a count of commits or an engineering performance metric. The calendar HTML is not a supported stable API. No PAT, private repository permission, external rendering endpoint, or third-party Python dependency is required.
+The graph reads GitHub's public contribution calendar for the 31 calendar dates ending yesterday in Asia/Phnom_Penh (ICT, UTC+7). GitHub's original daily buckets are preserved; aggregate counts cannot be re-bucketed into local event days. Counts are public-calendar contributions, not a count of commits or an engineering performance metric. The calendar HTML is not a supported stable API. No PAT, private repository permission, external rendering endpoint, or third-party Python dependency is required.
 
 ## Execution
-Daily at 01:23 UTC (08:23 Cambodia time), manually through Actions, or when generator/test/workflow files change on master. No pull-request execution. The checkout action is SHA-pinned. The publishing job uses the repository-scoped ephemeral token and stages only assets/activity.svg. No forced push.
+Daily at 01:23 UTC (08:23 Cambodia time), manually through Actions, or when generator/test/workflow files change on master. No pull-request execution. The checkout action is SHA-pinned. The publishing job uses the repository-scoped ephemeral token and stages only assets/activity.svg. No forced push. The publisher fetches and rebases onto current master with up to three push attempts, and refuses obsolete implementation or conflicting graph changes. Checkout v7.0.1 uses Node.js 24.
+
+## Timezone standard
+The date window uses the IANA timezone Asia/Phnom_Penh, not the runner's local clock. The SVG identifies ICT (UTC+7) as the selection window, not the timezone of individual GitHub contributions. The daily refresh remains 08:23 ICT. The renderer is deterministic; no wall-clock refresh timestamp is embedded.
 
 ## Acceptance criteria
 - All offline unit tests pass.

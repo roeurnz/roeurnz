@@ -1,4 +1,4 @@
-"""Render the last 31 completed UTC days of GitHub's public contribution calendar.
+"""Render the 31 GitHub calendar dates preceding the current Cambodia date of GitHub's public contribution calendar.
 No credentials, packages, or external rendering service are required.
 Fail closed: never replace a valid graph with missing or incomplete data.
 """
@@ -14,9 +14,11 @@ import urllib.request
 import urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 USER = "roeurnz"
 DAYS = 31
+LOCAL_ZONE = ZoneInfo("Asia/Phnom_Penh")
 OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "activity.svg"
 
 class Calendar(HTMLParser):
@@ -98,6 +100,14 @@ def fetch(dates):
         time.sleep(2 ** (attempt + 1))
 
 
+def activity_dates(now):
+    """Select dates using Cambodia local midnight; preserve source day buckets."""
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("Timezone-aware timestamp required")
+    end = now.astimezone(LOCAL_ZONE).date() - dt.timedelta(days=1)
+    return [end - dt.timedelta(days=i) for i in range(DAYS-1, -1, -1)]
+
+
 def render(counts):
     dates = sorted(counts)
     if len(dates) != DAYS or any(b - a != dt.timedelta(days=1) for a, b in zip(dates, dates[1:])):
@@ -109,10 +119,10 @@ def render(counts):
     x = lambda i: 70 + 890 * i / (len(values) - 1)
     y = lambda n: 214 - 142 * n / maximum
     coords = " ".join(f"{x(i):.2f},{y(n):.2f}" for i, n in enumerate(values))
-    summary = f"{sum(values):,} contributions · {dates[0].isoformat()} to {dates[-1].isoformat()} UTC"
+    summary = f"{sum(values):,} contributions · {dates[0].isoformat()} to {dates[-1].isoformat()}"
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">',
-        '<title id="title">GitHub activity — last 31 completed days</title>',
+        '<title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>',
         '<desc id="desc">' + html.escape(summary) + '</desc>',
         '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>',
         '<rect width="1000" height="270" rx="16" fill="#0d1421"/>',
@@ -129,13 +139,12 @@ def render(counts):
         parts.append(f'<circle cx="{x(i):.2f}" cy="{y(n):.2f}" r="3" fill="#2dd4bf"><title>{dates[i].isoformat()}: {n}</title></circle>')
     for i in (0, 7, 14, 21, 30):
         parts.append(f'<text x="{x(i):.2f}" y="240" text-anchor="middle" font-size="11">{dates[i].strftime("%b %d")}</text>')
-    parts.append('<text x="970" y="259" text-anchor="end" font-size="10" fill="#94a3b8">PUBLIC GITHUB CALENDAR</text></g>')
+    parts.append('<text x="970" y="259" text-anchor="end" font-size="10" fill="#94a3b8">GITHUB CALENDAR · ICT (UTC+7) WINDOW</text></g>')
     parts.append(f'<circle cx="{x(30):.2f}" cy="{y(values[-1]):.2f}" r="5" fill="none" stroke="#67e8f9"><animate attributeName="r" values="5;9;5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></circle></svg>')
     return "\n".join(parts) + "\n"
 
 def main():
-    end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
-    dates = [end - dt.timedelta(days=i) for i in range(DAYS-1, -1, -1)]
+    dates = activity_dates(dt.datetime.now(dt.timezone.utc))
     svg = render(fetch(dates))
     ET.fromstring(svg)
     temporary = None

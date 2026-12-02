@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 import xml.etree.ElementTree as ET
-from generate_activity import parse_calendar, render
+from generate_activity import parse_calendar, render, activity_dates
 
 class GraphTests(unittest.TestCase):
     def test_parse_and_render(self):
@@ -48,6 +48,23 @@ class GraphTests(unittest.TestCase):
         counts[dates[0]] = -1
         with self.assertRaises(ValueError):
             render(counts)
+
+    def test_cambodia_midnight_boundary(self):
+        before = dt.datetime(2026, 12, 1, 16, 59, tzinfo=dt.timezone.utc)
+        after = before + dt.timedelta(minutes=1)
+        self.assertEqual(activity_dates(before)[-1], dt.date(2026, 11, 30))
+        self.assertEqual(activity_dates(after)[-1], dt.date(2026, 12, 1))
+        self.assertEqual(len(activity_dates(after)), 31)
+
+    def test_year_boundary(self):
+        now = dt.datetime(2026, 12, 31, 17, tzinfo=dt.timezone.utc)
+        dates = activity_dates(now)
+        self.assertEqual(dates[0], dt.date(2026, 12, 1))
+        self.assertEqual(dates[-1], dt.date(2026, 12, 31))
+
+    def test_naive_timestamp_rejected(self):
+        with self.assertRaises(ValueError):
+            activity_dates(dt.datetime(2026, 12, 1))
 
 if __name__ == "__main__":
     unittest.main()
