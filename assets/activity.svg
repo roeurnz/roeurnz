@@ -6,12 +6,12 @@
 <g font-family="monospace" fill="#cbd5e1"><text x="30" y="32" font-size="19" font-weight="bold" fill="#f8fafc">ACTIVITY / 31 DAYS</text>
 <text x="30" y="54" font-size="12">490 contributions · 2026-11-01 to 2026-12-01 UTC</text>
 <path d="M70 214.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="218.00" text-anchor="end" font-size="11">0</text>
-<path d="M70 178.34H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="182.34" text-anchor="end" font-size="11">57</text>
-<path d="M70 142.69H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="146.69" text-anchor="end" font-size="11">114</text>
-<path d="M70 107.66H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="111.66" text-anchor="end" font-size="11">170</text>
-<path d="M70 72.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="76.00" text-anchor="end" font-size="11">227</text>
-<polygon points="70,214 70.00,214.00 99.67,214.00 129.33,214.00 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,210.87 426.00,214.00 455.67,214.00 485.33,214.00 515.00,214.00 544.67,214.00 574.33,214.00 604.00,214.00 633.67,214.00 663.33,214.00 693.00,214.00 722.67,212.75 752.33,214.00 782.00,214.00 811.67,214.00 841.33,213.37 871.00,73.25 900.67,72.00 930.33,198.99 960.00,210.25 960,214" fill="url(#area)"/>
-<polyline points="70.00,214.00 99.67,214.00 129.33,214.00 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,210.87 426.00,214.00 455.67,214.00 485.33,214.00 515.00,214.00 544.67,214.00 574.33,214.00 604.00,214.00 633.67,214.00 663.33,214.00 693.00,214.00 722.67,212.75 752.33,214.00 782.00,214.00 811.67,214.00 841.33,213.37 871.00,73.25 900.67,72.00 930.33,198.99 960.00,210.25" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 178.50H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="182.50" text-anchor="end" font-size="11">57</text>
+<path d="M70 143.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="147.00" text-anchor="end" font-size="11">114</text>
+<path d="M70 107.50H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="111.50" text-anchor="end" font-size="11">171</text>
+<path d="M70 72.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="76.00" text-anchor="end" font-size="11">228</text>
+<polygon points="70,214 70.00,214.00 99.67,214.00 129.33,214.00 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,210.89 426.00,214.00 455.67,214.00 485.33,214.00 515.00,214.00 544.67,214.00 574.33,214.00 604.00,214.00 633.67,214.00 663.33,214.00 693.00,214.00 722.67,212.75 752.33,214.00 782.00,214.00 811.67,214.00 841.33,213.38 871.00,73.87 900.67,72.62 930.33,199.05 960.00,210.26 960,214" fill="url(#area)"/>
+<polyline points="70.00,214.00 99.67,214.00 129.33,214.00 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,210.89 426.00,214.00 455.67,214.00 485.33,214.00 515.00,214.00 544.67,214.00 574.33,214.00 604.00,214.00 633.67,214.00 663.33,214.00 693.00,214.00 722.67,212.75 752.33,214.00 782.00,214.00 811.67,214.00 841.33,213.38 871.00,73.87 900.67,72.62 930.33,199.05 960.00,210.26" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="70.00" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-01: 0</title></circle>
 <circle cx="99.67" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-02: 0</title></circle>
 <circle cx="129.33" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-03: 0</title></circle>
@@ -23,7 +23,7 @@
 <circle cx="307.33" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-09: 0</title></circle>
 <circle cx="337.00" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-10: 0</title></circle>
 <circle cx="366.67" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-11: 0</title></circle>
-<circle cx="396.33" cy="210.87" r="3" fill="#2dd4bf"><title>2026-11-12: 5</title></circle>
+<circle cx="396.33" cy="210.89" r="3" fill="#2dd4bf"><title>2026-11-12: 5</title></circle>
 <circle cx="426.00" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-13: 0</title></circle>
 <circle cx="455.67" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-14: 0</title></circle>
 <circle cx="485.33" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-15: 0</title></circle>
@@ -38,15 +38,15 @@
 <circle cx="752.33" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-24: 0</title></circle>
 <circle cx="782.00" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-25: 0</title></circle>
 <circle cx="811.67" cy="214.00" r="3" fill="#2dd4bf"><title>2026-11-26: 0</title></circle>
-<circle cx="841.33" cy="213.37" r="3" fill="#2dd4bf"><title>2026-11-27: 1</title></circle>
-<circle cx="871.00" cy="73.25" r="3" fill="#2dd4bf"><title>2026-11-28: 225</title></circle>
-<circle cx="900.67" cy="72.00" r="3" fill="#2dd4bf"><title>2026-11-29: 227</title></circle>
-<circle cx="930.33" cy="198.99" r="3" fill="#2dd4bf"><title>2026-11-30: 24</title></circle>
-<circle cx="960.00" cy="210.25" r="3" fill="#2dd4bf"><title>2026-12-01: 6</title></circle>
+<circle cx="841.33" cy="213.38" r="3" fill="#2dd4bf"><title>2026-11-27: 1</title></circle>
+<circle cx="871.00" cy="73.87" r="3" fill="#2dd4bf"><title>2026-11-28: 225</title></circle>
+<circle cx="900.67" cy="72.62" r="3" fill="#2dd4bf"><title>2026-11-29: 227</title></circle>
+<circle cx="930.33" cy="199.05" r="3" fill="#2dd4bf"><title>2026-11-30: 24</title></circle>
+<circle cx="960.00" cy="210.26" r="3" fill="#2dd4bf"><title>2026-12-01: 6</title></circle>
 <text x="70.00" y="240" text-anchor="middle" font-size="11">Nov 01</text>
 <text x="277.67" y="240" text-anchor="middle" font-size="11">Nov 08</text>
 <text x="485.33" y="240" text-anchor="middle" font-size="11">Nov 15</text>
 <text x="693.00" y="240" text-anchor="middle" font-size="11">Nov 22</text>
 <text x="960.00" y="240" text-anchor="middle" font-size="11">Dec 01</text>
 <text x="970" y="259" text-anchor="end" font-size="10" fill="#94a3b8">PUBLIC GITHUB CALENDAR</text></g>
-<circle cx="960.00" cy="210.25" r="5" fill="none" stroke="#67e8f9"><animate attributeName="r" values="5;9;5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></circle></svg>
+<circle cx="960.00" cy="210.26" r="5" fill="none" stroke="#67e8f9"><animate attributeName="r" values="5;9;5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></circle></svg>
