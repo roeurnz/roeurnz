@@ -5,6 +5,11 @@ Fail closed: never replace a valid graph with missing or incomplete data.
 import datetime as dt
 import html
 import re
+import math
+import time
+import tempfile
+import xml.etree.ElementTree as ET
+import urllib.error
 import urllib.request
 import urllib.parse
 from html.parser import HTMLParser
@@ -23,8 +28,11 @@ class Calendar(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         date = a.get("data-date")
-        if date and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-            self.cells[date] = (a.get("id"), a.get("data-count"))
+        if tag in ("td", "rect") and date and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            cell = (a.get("id"), a.get("data-count"))
+            if date in self.cells and self.cells[date] != cell:
+                raise ValueError("Conflicting calendar cells: " + date)
+            self.cells[date] = cell
         if tag == "tool-tip" and a.get("for"):
             self.active = a["for"]
             self.labels[self.active] = ""
@@ -38,6 +46,7 @@ class Calendar(HTMLParser):
 def parse_calendar(document, dates):
     parser = Calendar()
     parser.feed(document)
+    parser.close()
     result = {}
     for date in dates:
         key = date.isoformat()
@@ -57,22 +66,46 @@ def parse_calendar(document, dates):
         result[date] = count
     return result
 
-def fetch(dates):
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("Unexpected calendar redirect")
+
+
+def fetch_once(dates):
     query = urllib.parse.urlencode({"from": dates[0].isoformat(), "to": dates[-1].isoformat()})
     url = "https://github.com/users/" + USER + "/contributions?" + query
     req = urllib.request.Request(url, headers={"User-Agent": "roeurnz-profile-activity/1.0", "Accept": "text/html", "Accept-Language": "en-US"})
-    with urllib.request.urlopen(req, timeout=30) as response:
+    with urllib.request.build_opener(NoRedirect()).open(req, timeout=30) as response:
         if urllib.parse.urlsplit(response.geturl()).hostname != "github.com":
             raise ValueError("Unexpected response host")
+        if response.headers.get_content_type() != "text/html":
+            raise ValueError("Unexpected calendar content type")
         data = response.read(4_000_001)
         if len(data) > 4_000_000:
             raise ValueError("Unexpected response size")
     return parse_calendar(data.decode("utf-8"), dates)
 
+def fetch(dates):
+    for attempt in range(3):
+        try:
+            return fetch_once(dates)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** (attempt + 1))
+
+
 def render(counts):
-    dates = list(counts)
-    values = list(counts.values())
-    maximum = max(1, max(values))
+    dates = sorted(counts)
+    if len(dates) != DAYS or any(b - a != dt.timedelta(days=1) for a, b in zip(dates, dates[1:])):
+        raise ValueError("Expected 31 consecutive days")
+    values = [counts[d] for d in dates]
+    if any(type(n) is not int or not 0 <= n <= 1000000 for n in values):
+        raise ValueError("Invalid contribution count")
+    maximum = max(4, math.ceil(max(values) / 4) * 4)
     x = lambda i: 70 + 890 * i / (len(values) - 1)
     y = lambda n: 214 - 142 * n / maximum
     coords = " ".join(f"{x(i):.2f},{y(n):.2f}" for i, n in enumerate(values))
@@ -87,7 +120,7 @@ def render(counts):
         '<text x="30" y="54" font-size="12">' + html.escape(summary) + '</text>',
     ]
     for i in range(5):
-        val = round(maximum * i / 4)
+        val = maximum * i // 4
         yy = y(val)
         parts.append(f'<path d="M70 {yy:.2f}H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="{yy+4:.2f}" text-anchor="end" font-size="11">{val}</text>')
     parts.append(f'<polygon points="70,214 {coords} 960,214" fill="url(#area)"/>')
@@ -104,9 +137,17 @@ def main():
     end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
     dates = [end - dt.timedelta(days=i) for i in range(DAYS-1, -1, -1)]
     svg = render(fetch(dates))
-    temporary = OUTPUT.with_suffix(".tmp")
-    temporary.write_text(svg, encoding="utf-8")
-    temporary.replace(OUTPUT)
+    ET.fromstring(svg)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(svg)
+        temporary.chmod(0o644)
+        temporary.replace(OUTPUT)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 if __name__ == "__main__":
     main()
