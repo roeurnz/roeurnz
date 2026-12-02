@@ -4,7 +4,7 @@
 
 <img src="./assets/engineering-intro.svg" width="75%" alt="Build with purpose. Engineer for reliability."/>
 
-[Portfolio](https://www.roeurnz.com) &nbsp; · &nbsp; [LinkedIn](https://linkedin.com/in/roeurnkaki) &nbsp; · &nbsp; [Email](mailto:contact@roeurnz.com)
+<a href="https://www.roeurnz.com"><img src="./assets/contact/portfolio.svg" width="140" height="41" alt="Portfolio"/></a> &nbsp; <a href="https://linkedin.com/in/roeurnkaki"><img src="./assets/contact/linkedin.svg" width="140" height="41" alt="LinkedIn"/></a> &nbsp; <a href="mailto:contact@roeurnz.com"><img src="./assets/contact/email.svg" width="140" height="41" alt="Email"/></a>
 
 ### Engineering domains
 
