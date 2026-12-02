@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 import xml.etree.ElementTree as ET
-from generate_activity import parse_calendar, render, activity_dates
+from generate_activity import parse_calendar, render, activity_dates, activity_metrics
 
 class GraphTests(unittest.TestCase):
     def test_parse_and_render(self):
@@ -65,6 +65,10 @@ class GraphTests(unittest.TestCase):
     def test_naive_timestamp_rejected(self):
         with self.assertRaises(ValueError):
             activity_dates(dt.datetime(2026, 12, 1))
+
+    def test_activity_metrics(self):
+        self.assertEqual(activity_metrics([0, 2, 4, 0]), (6, 2, 4))
+        self.assertEqual(activity_metrics([0] * 31), (0, 0, 0))
 
 if __name__ == "__main__":
     unittest.main()

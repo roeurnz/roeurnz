@@ -108,6 +108,10 @@ def activity_dates(now):
     return [end - dt.timedelta(days=i) for i in range(DAYS-1, -1, -1)]
 
 
+def activity_metrics(values):
+    return sum(values), sum(n > 0 for n in values), max(values, default=0)
+
+
 def render(counts):
     dates = sorted(counts)
     if len(dates) != DAYS or any(b - a != dt.timedelta(days=1) for a, b in zip(dates, dates[1:])):
@@ -119,16 +123,20 @@ def render(counts):
     x = lambda i: 70 + 890 * i / (len(values) - 1)
     y = lambda n: 214 - 142 * n / maximum
     coords = " ".join(f"{x(i):.2f},{y(n):.2f}" for i, n in enumerate(values))
-    summary = f"{sum(values):,} contributions · {dates[0].isoformat()} to {dates[-1].isoformat()}"
+    total, active, peak = activity_metrics(values)
+    summary = f"{total:,} contributions · {dates[0].isoformat()} to {dates[-1].isoformat()}"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="354" viewBox="0 0 1000 354" role="img" aria-labelledby="title desc">',
         '<title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>',
         '<desc id="desc">' + html.escape(summary) + '</desc>',
         '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>',
-        '<rect width="1000" height="270" rx="16" fill="#0d1421"/>',
-        '<g font-family="monospace" fill="#cbd5e1"><text x="30" y="32" font-size="19" font-weight="bold" fill="#f8fafc">ACTIVITY / 31 DAYS</text>',
+        '<style>.bg{fill:#0d1421}.metric{fill:#172235;stroke:#334155}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.pulse{animation:pulse 3s infinite}@keyframes pulse{50%{opacity:.2}}@media(prefers-color-scheme:light){.bg{fill:#f1f5f9}.metric{fill:#e2e8f0;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" width="1000" height="354" rx="16"/>',
+        '<g transform="translate(0 84)" font-family="monospace" class="muted"><text x="30" y="32" font-size="19" font-weight="bold" class="fg">ACTIVITY / 31 DAYS</text>',
         '<text x="30" y="54" font-size="12">' + html.escape(summary) + '</text>',
     ]
+    for i, (label, value) in enumerate((("CONTRIBUTIONS", f"{total:,}"), ("ACTIVE DAYS", f"{active}/31"), ("PEAK DAY", f"{peak:,}"))):
+        mx = 30 + i * 318
+        parts.append(f'<g font-family="monospace" transform="translate({mx} -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="11">{label}</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">{value}</text></g>')
     for i in range(5):
         val = maximum * i // 4
         yy = y(val)
@@ -140,7 +148,7 @@ def render(counts):
     for i in (0, 7, 14, 21, 30):
         parts.append(f'<text x="{x(i):.2f}" y="240" text-anchor="middle" font-size="11">{dates[i].strftime("%b %d")}</text>')
     parts.append('<text x="970" y="259" text-anchor="end" font-size="10" fill="#94a3b8">GITHUB CALENDAR · ICT (UTC+7) WINDOW</text></g>')
-    parts.append(f'<circle cx="{x(30):.2f}" cy="{y(values[-1]):.2f}" r="5" fill="none" stroke="#67e8f9"><animate attributeName="r" values="5;9;5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></circle></svg>')
+    parts.append(f'<circle class="pulse" transform="translate(0 84)" cx="{x(30):.2f}" cy="{y(values[-1]):.2f}" r="6" fill="none" stroke="#0891b2"/></svg>')
     return "\n".join(parts) + "\n"
 
 def main():

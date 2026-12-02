@@ -25,4 +25,4 @@ The date window uses the IANA timezone Asia/Phnom_Penh, not the runner's local c
 Inspect the Actions run if refresh fails. Retry transient failures through the workflow UI. If GitHub changes its calendar markup, update the parser and fixture tests together; do not bypass validation or introduce estimated counts. Native contribution history remains linked from the README. Review pinned action updates and runner changes periodically. Public repository scheduled workflows can be disabled after inactivity; inspect workflow status if updates stop. Keep existing graph data during outages.
 
 ## Scope
-This standard covers the activity graph. The profile's external icon, typing and badge services are separate dependencies.
+This standard covers the activity graph. The profile uses repository-hosted domain and introduction SVGs and plain contact links. Technology icons still use skillicons.dev. The activity graph reports contributions, active dates and peak daily count from the same validated 31-day window; it does not imply productivity or separately count pull requests. New SVGs use color-scheme and reduced-motion CSS where supported.
