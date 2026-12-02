@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 
 from validate_svg import validate
+from generate_toolkit import load_badges, render_badge
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,7 +26,8 @@ class ProfileMotionTests(unittest.TestCase):
     def test_active_assets_are_local_valid_and_described(self):
         parser = Images()
         parser.feed((ROOT / "README.md").read_text(encoding="utf-8"))
-        self.assertEqual(len(parser.images), 8)
+        self.assertEqual(len(parser.images), 30)
+        self.assertEqual(len({image['src'] for image in parser.images}), 30)
         for image in parser.images:
             with self.subTest(src=image.get("src")):
                 src = image["src"]
@@ -37,13 +39,37 @@ class ProfileMotionTests(unittest.TestCase):
 
     def test_continuous_motion_respects_reduced_motion(self):
         for name in ("profile-hero-v10.svg", "engineering-intro-v10.svg",
-                     "engineering-domains-v10.svg", "toolkit/motion-v10.svg",
+                     "engineering-domains-v10.svg",
                      "activity.svg"):
             with self.subTest(asset=name):
                 data = (ROOT / "assets" / name).read_text(encoding="utf-8")
                 self.assertIn("infinite", data)
                 self.assertIn("prefers-reduced-motion:reduce", data)
                 self.assertIn("animation:none", data)
+
+    def test_individual_badges_match_manifest(self):
+        parser = Images()
+        parser.feed((ROOT / "README.md").read_text(encoding="utf-8"))
+        badges = load_badges()
+        prefix = "./assets/toolkit/badges/"
+        active = [image for image in parser.images if image["src"].startswith(prefix)]
+        self.assertEqual([image["src"] for image in active],
+                         [prefix + b["slug"] + ".svg" for b in badges])
+        self.assertEqual([image["alt"] for image in active], [b["label"] for b in badges])
+        self.assertEqual(len({b["effect"] for b in badges}), 23)
+        directory = ROOT / "assets/toolkit/badges"
+        self.assertEqual({p.name for p in directory.glob("*.svg")},
+                         {b["slug"] + ".svg" for b in badges})
+        for b in badges:
+            with self.subTest(badge=b["slug"]):
+                path = directory / (b["slug"] + ".svg")
+                self.assertFalse(path.is_symlink())
+                data = path.read_text(encoding="utf-8")
+                self.assertEqual(data, render_badge(b))
+                self.assertIn("@keyframes " + b["effect"] + "{", data)
+                self.assertIn(" infinite}", data)
+                self.assertIn("@media(prefers-reduced-motion:reduce){.logo,.detail{animation:none}", data)
+                self.assertIn(b["geometry"], data)
 
     def test_static_alternative_contains_no_embedded_motion(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
