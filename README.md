@@ -24,7 +24,6 @@
   <img width="100%" src="./assets/activity.svg" alt="GitHub public contribution activity over the 31 GitHub calendar dates selected using Cambodia time (UTC+7)"/>
 </a>
 
-[View contribution history](https://github.com/roeurnz#contribution-activity)
 
 ---
 
