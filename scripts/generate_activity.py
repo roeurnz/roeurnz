@@ -130,19 +130,19 @@ def render(counts):
         '<title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>',
         '<desc id="desc">' + html.escape(summary) + '</desc>',
         '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>',
-        '<style>.bg{fill:#0d1421}.metric{fill:#172235;stroke:#334155}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.pulse{animation:pulse 3s infinite}@keyframes pulse{50%{opacity:.2}}@media(prefers-color-scheme:light){.bg{fill:#f1f5f9}.metric{fill:#e2e8f0;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" width="1000" height="354" rx="16"/>',
+        '<style>.bg{fill:#0d1421}.metric{fill:#172235;stroke:#334155}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.pulse{animation:pulse 2.2s ease-in-out 2}.series{animation:show .85s ease-out both}.metric0,.metric1,.metric2{animation:show .65s cubic-bezier(.22,1,.36,1) both}.metric1{animation-delay:.08s}.metric2{animation-delay:.16s}@keyframes show{from{opacity:0}to{opacity:1}}@keyframes pulse{50%{opacity:.35}}@media(prefers-color-scheme:light){.bg{fill:#f1f5f9}.metric{fill:#e2e8f0;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse,.series,.metric0,.metric1,.metric2{animation:none}}</style><rect class="bg" width="1000" height="354" rx="16"/>',
         '<g transform="translate(0 84)" font-family="monospace" class="muted"><text x="30" y="32" font-size="19" font-weight="bold" class="fg">ACTIVITY / 31 DAYS</text>',
         '<text x="30" y="54" font-size="12">' + html.escape(summary) + '</text>',
     ]
     for i, (label, value) in enumerate((("CONTRIBUTIONS", f"{total:,}"), ("ACTIVE DAYS", f"{active}/31"), ("PEAK DAY", f"{peak:,}"))):
         mx = 30 + i * 318
-        parts.append(f'<g font-family="monospace" transform="translate({mx} -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="11">{label}</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">{value}</text></g>')
+        parts.append(f'<g class="metric{i}" font-family="monospace" transform="translate({mx} -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="11">{label}</text><text class="value" x="14" y="46" font-size="23" font-weight="bold">{value}</text></g>')
     for i in range(5):
         val = maximum * i // 4
         yy = y(val)
         parts.append(f'<path d="M70 {yy:.2f}H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="{yy+4:.2f}" text-anchor="end" font-size="11">{val}</text>')
-    parts.append(f'<polygon points="70,214 {coords} 960,214" fill="url(#area)"/>')
-    parts.append(f'<polyline points="{coords}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    parts.append(f'<polygon class="series" points="70,214 {coords} 960,214" fill="url(#area)"/>')
+    parts.append(f'<polyline class="series" points="{coords}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
     for i, n in enumerate(values):
         parts.append(f'<circle cx="{x(i):.2f}" cy="{y(n):.2f}" r="3" fill="#2dd4bf"><title>{dates[i].isoformat()}: {n}</title></circle>')
     for i in (0, 7, 14, 21, 30):

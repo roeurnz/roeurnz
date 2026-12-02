@@ -70,5 +70,12 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(activity_metrics([0, 2, 4, 0]), (6, 2, 4))
         self.assertEqual(activity_metrics([0] * 31), (0, 0, 0))
 
+    def test_motion_accessibility(self):
+        dates = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(31)]
+        svg = render(dict.fromkeys(dates, 0))
+        self.assertIn("prefers-reduced-motion:reduce", svg)
+        self.assertNotIn("infinite", svg)
+        self.assertIn('class="series"', svg)
+
 if __name__ == "__main__":
     unittest.main()

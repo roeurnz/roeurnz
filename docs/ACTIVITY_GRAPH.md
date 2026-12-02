@@ -26,3 +26,6 @@ Inspect the Actions run if refresh fails. Retry transient failures through the w
 
 ## Scope
 This standard covers the activity graph. The profile uses repository-hosted domain and introduction SVGs and plain contact links. All README visual assets are repository-hosted. The toolkit uses locally stored static paths from a pinned Simple Icons revision plus original generic Java and AWS symbols. See ASSET_SOURCES.md. The activity graph reports contributions, active dates and peak daily count from the same validated 31-day window; it does not imply productivity or separately count pull requests. New SVGs use color-scheme and reduced-motion CSS where supported.
+
+## Profile motion standard
+Active profile assets use self-contained SVG/CSS, finite entrance and accent animations (under five seconds), and a static default state. Reduced-motion media queries disable motion. The activity chart animation changes only presentation, never the contribution counts, dates, scales, or geometry. All active SVGs continue to pass the existing allowlist; no additional runtime dependencies or permissions are introduced. GitHub image rendering and client animation support may vary.
