@@ -56,6 +56,7 @@ class ProfileMotionTests(unittest.TestCase):
         self.assertEqual([i["src"] for i in images], ["./" + relative_path(b).as_posix() for b in controls])
         self.assertEqual([i["alt"] for i in images], [b["label"] if b["section"] == "contact" else b["label"] + " — " + b["subtitle"] for b in controls])
         self.assertEqual([i["width"] for i in images], ["140" if b["section"] == "contact" else "232" for b in controls])
+        self.assertEqual([i["height"] for i in images], ["41" if b["section"] == "contact" else "65" for b in controls])
         for b in controls:
             with self.subTest(control=b["slug"]):
                 path = ROOT / relative_path(b)
@@ -72,14 +73,15 @@ class ProfileMotionTests(unittest.TestCase):
         parser = Images()
         parser.feed((ROOT / "README.md").read_text(encoding="utf-8"))
         badges = load_badges()
-        prefix = "./assets/toolkit/badges/"
+        prefix = "./assets/toolkit/v14/"
         active = [image for image in parser.images if image["src"].startswith(prefix)]
         self.assertEqual([image["src"] for image in active],
                          [prefix + b["slug"] + ".svg" for b in badges])
         self.assertEqual([image["alt"] for image in active], [b["label"] for b in badges])
-        self.assertEqual([image["width"] for image in active], [str(b["width"]) for b in badges])
+        self.assertEqual([image["width"] for image in active], ["120"] * 23)
+        self.assertEqual([image["height"] for image in active], ["35"] * 23)
         self.assertEqual(len({b["effect"] for b in badges}), 23)
-        directory = ROOT / "assets/toolkit/badges"
+        directory = ROOT / "assets/toolkit/v14"
         self.assertEqual({p.name for p in directory.glob("*.svg")},
                          {b["slug"] + ".svg" for b in badges})
         for b in badges:
@@ -88,6 +90,8 @@ class ProfileMotionTests(unittest.TestCase):
                 self.assertFalse(path.is_symlink())
                 data = path.read_text(encoding="utf-8")
                 self.assertEqual(data, render_badge(b))
+                root = validate(data.encode("utf-8"))
+                self.assertEqual((root.get("width"), root.get("height"), root.get("viewBox")), ("144", "42", "0 0 144 42"))
                 self.assertIn("@keyframes " + b["effect"] + "{", data)
                 self.assertIn(" infinite}", data)
                 self.assertIn("@media(prefers-reduced-motion:reduce){.logo,.detail{animation:none}", data)

@@ -35,7 +35,7 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_*.py'
           python3 scripts/generate_toolkit.py --check
           python3 scripts/generate_profile_controls.py --check
-          python3 scripts/validate_svg.py assets/*.svg assets/contact/*.svg assets/toolkit/*.svg assets/toolkit/badges/*.svg assets/contact/motion/*.svg assets/domains/motion/*.svg
+          python3 scripts/validate_svg.py assets/*.svg assets/contact/*.svg assets/toolkit/*.svg assets/toolkit/badges/*.svg assets/toolkit/v14/*.svg assets/contact/motion/*.svg assets/domains/motion/*.svg
       - name: Generate and validate activity
         run: |
           python3 scripts/generate_activity.py
