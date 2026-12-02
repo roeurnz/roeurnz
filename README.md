@@ -8,15 +8,13 @@
 
 ### Engineering domains
 
-<img src="./assets/engineering-domains.svg" width="100%" alt="Mobile, web, backend, architecture, cloud and DevOps, and AI research interests"/>
+<img src="./assets/engineering-domains-compact.svg" width="100%" alt="Mobile, web, backend, architecture, cloud and DevOps, and AI research interests"/>
 
 <sub>ERP &amp; business systems · Exploring language models and distributed systems</sub>
 
 ### Engineering toolkit
 
-<img src="./assets/toolkit-local.svg" width="100%" alt="TypeScript, JavaScript, React, Next.js, Vue, Nuxt, Tailwind CSS, Flutter, Dart, Java, Spring Boot, Node.js, Laravel, PHP, Python, PostgreSQL, MongoDB, Docker, Kubernetes, AWS, Git, GitHub Actions"/>
-
-<sub>React Native · Flutter · Java / Spring Boot · Full-stack development</sub>
+<img src="./assets/toolkit-compact.svg" width="100%" alt="TypeScript, JavaScript, React Native, React, Next.js, Vue, Nuxt, Tailwind CSS, Flutter, Dart, Java, Spring Boot, Node.js, Laravel, PHP, Python, PostgreSQL, MongoDB, Docker, Kubernetes, AWS, Git, GitHub Actions"/>
 
 ### Engineering activity
 
