@@ -27,9 +27,10 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Test generator
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Generate graph from GitHub public calendar
@@ -48,4 +49,23 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore: refresh public activity graph'
-          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:master
+          auth_git() {
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"
+          }
+          for attempt in 1 2 3; do
+            auth_git fetch --no-tags origin refs/heads/master:refs/remotes/origin/master
+            # Do not publish output from obsolete generator or workflow code.
+            if ! git diff --quiet HEAD origin/master -- scripts/generate_activity.py scripts/test_generate_activity.py .github/workflows/profile-activity.yml; then
+              echo "::notice::Implementation changed; a newer workflow must publish."
+              exit 1
+            fi
+            if ! git rebase origin/master; then
+              git rebase --abort
+              echo "::error::Concurrent graph update conflicts; rerun against current master."
+              exit 1
+            fi
+            if auth_git push origin HEAD:master; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          echo "::error::Unable to publish after three attempts."
+          exit 1
