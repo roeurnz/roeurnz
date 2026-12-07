@@ -122,3 +122,12 @@ class ProfileMotionTests(unittest.TestCase):
         self.assertTrue(guide.is_file())
         self.assertIn("Read-only GitHub Actions generation job",
                       guide.read_text(encoding="utf-8"))
+
+    def test_public_engineering_acceptance_resource_is_linked(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        static = (ROOT / "docs/PROFILE_STATIC.md").read_text(encoding="utf-8")
+        article = (ROOT / "docs/ENGINEERING_ACCEPTANCE.md").read_text(encoding="utf-8")
+        self.assertIn("](./docs/ENGINEERING_ACCEPTANCE.md)", readme)
+        self.assertIn("](./ENGINEERING_ACCEPTANCE.md)", static)
+        for term in ("Implemented:", "Verified:", "Accepted for use:", "Blocked", "31 consecutive"):
+            self.assertIn(term.lower(), article.lower())

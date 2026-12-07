@@ -29,7 +29,8 @@ Building with React Native, Flutter, Java, and Spring Boot. Exploring distribute
 
 ---
 
-[How I build a secure, self-hosted animated GitHub profile](./docs/ENGINEERING_PROFILE.md)
+[How I build a secure, self-hosted animated GitHub profile](./docs/ENGINEERING_PROFILE.md) ·
+[Evidence-based engineering acceptance](./docs/ENGINEERING_ACCEPTANCE.md)
 
 **Security by design. Quality by discipline. Reliability by engineering.**
 

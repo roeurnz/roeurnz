@@ -36,7 +36,8 @@ ERP & business systems · Exploring language models and distributed systems
 
 The native calendar displays contribution activity without the custom profile animations.
 
-[How I build a secure, self-hosted animated GitHub profile](./ENGINEERING_PROFILE.md)
+[How I build a secure, self-hosted animated GitHub profile](./ENGINEERING_PROFILE.md) ·
+[Evidence-based engineering acceptance](./ENGINEERING_ACCEPTANCE.md)
 
 **Security by design. Quality by discipline. Reliability by engineering.**
 

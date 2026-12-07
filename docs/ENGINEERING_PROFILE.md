@@ -86,3 +86,4 @@ For maintenance, see the [activity graph operational standard](./ACTIVITY_GRAPH.
 - [Profile and source repository](https://github.com/roeurnz/roeurnz)
 - [Professional portfolio](https://www.roeurnz.com)
 - [GitHub Actions security guidance](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
+- [Evidence-based engineering acceptance](./ENGINEERING_ACCEPTANCE.md)
