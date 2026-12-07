@@ -103,3 +103,22 @@ class ProfileMotionTests(unittest.TestCase):
         static = (ROOT / "docs/PROFILE_STATIC.md").read_text(encoding="utf-8")
         self.assertNotIn("<img", static.lower())
         self.assertNotIn("![", static)
+
+    def test_searchable_profile_identity_and_engineering_guide(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        static = (ROOT / "docs/PROFILE_STATIC.md").read_text(encoding="utf-8")
+        # Check real visible text, not SVG descriptions or HTML attributes.
+        for content in (readme, static):
+            lines = [line for line in content.splitlines()
+                     if line.strip() and not line.lstrip().startswith("<")]
+            visible = "\n".join(lines)
+            self.assertEqual(visible.count("# ROEURNZ — Software Developer"), 1)
+            for term in ("mobile applications", "backend APIs", "React Native",
+                         "Flutter", "Java", "Spring Boot", "language model engineering"):
+                self.assertIn(term, visible)
+        self.assertIn("](./docs/ENGINEERING_PROFILE.md)", readme)
+        self.assertIn("](./ENGINEERING_PROFILE.md)", static)
+        guide = ROOT / "docs/ENGINEERING_PROFILE.md"
+        self.assertTrue(guide.is_file())
+        self.assertIn("Read-only GitHub Actions generation job",
+                      guide.read_text(encoding="utf-8"))

@@ -1,5 +1,8 @@
 # ROEURNZ — Software Developer
 
+Software developer focused on mobile applications, web platforms, backend APIs, and secure software architecture.
+Building with React Native, Flutter, Java, and Spring Boot. Exploring distributed systems and language model engineering.
+
 **Design. Develop. Deploy.**
 
 Build with purpose. Engineer for reliability.
@@ -32,6 +35,8 @@ ERP & business systems · Exploring language models and distributed systems
 [GitHub contribution calendar](https://github.com/roeurnz#contributions)
 
 The native calendar displays contribution activity without the custom profile animations.
+
+[How I build a secure, self-hosted animated GitHub profile](./ENGINEERING_PROFILE.md)
 
 **Security by design. Quality by discipline. Reliability by engineering.**
 
