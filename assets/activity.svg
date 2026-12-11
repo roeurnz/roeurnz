@@ -1,90 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
 <title id="title">GitHub activity — 31 calendar dates selected in Cambodia time</title>
-<desc id="desc">560 contributions · 2026-11-09 to 2026-12-09</desc>
+<desc id="desc">565 contributions · 2026-11-10 to 2026-12-10</desc>
 <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".02"/></linearGradient></defs>
-<style>.flow{opacity:0;stroke-dasharray:50 1221;animation:travel 12s linear infinite}@keyframes travel{0%{stroke-dashoffset:50;opacity:0}5%,95%{opacity:1}100%{stroke-dashoffset:-1121;opacity:0}}@media(prefers-color-scheme:light){.flow.core{stroke:#0369a1}.flow.halo{stroke:#0891b2}}@media(prefers-reduced-motion:reduce){.flow{animation:none;opacity:0}}</style>
+<style>.flow{opacity:0;stroke-dasharray:50 1222;animation:travel 12s linear infinite}@keyframes travel{0%{stroke-dashoffset:50;opacity:0}5%,95%{opacity:1}100%{stroke-dashoffset:-1122;opacity:0}}@media(prefers-color-scheme:light){.flow.core{stroke:#0369a1}.flow.halo{stroke:#0891b2}}@media(prefers-reduced-motion:reduce){.flow{animation:none;opacity:0}}</style>
 <style>.bg{fill:#0b1420;stroke:#304357}.metric{fill:#101b29;stroke:#304357}.fg{fill:#f8fafc}.muted{fill:#cbd5e1}.value{fill:#67e8f9}.grid{stroke:#334155}.point{fill:#2dd4bf}.source{fill:#94a3b8}.day-off{fill:#1e293b;stroke:#334155}.day-on{fill:#0e7490;stroke:#38bdf8}.pulse{animation:pulse 7s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.85}50%{opacity:.35}}@media(prefers-color-scheme:light){.bg{fill:#f8fafc;stroke:#cbd5e1}.metric{fill:#fff;stroke:#cbd5e1}.fg{fill:#0f172a}.muted{fill:#475569}.value{fill:#0369a1}.grid{stroke:#94a3b8}.point{fill:#0f766e}.source{fill:#475569}.day-off{fill:#e2e8f0;stroke:#cbd5e1}.day-on{fill:#0891b2;stroke:#0e7490}polyline.series{stroke:#0369a1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style><rect class="bg" x=".5" y=".5" width="999" height="439" rx="16"/>
-<g font-family="system-ui,sans-serif"><text class="fg" x="30" y="32" font-size="23" font-weight="700">Contribution activity</text><text class="source" x="970" y="30" text-anchor="end" font-size="12" font-weight="600">31 DAYS · ICT (UTC+7)</text><text class="muted" x="30" y="51" font-size="14">2026-11-09 — 2026-12-09</text></g>
+<g font-family="system-ui,sans-serif"><text class="fg" x="30" y="32" font-size="23" font-weight="700">Contribution activity</text><text class="source" x="970" y="30" text-anchor="end" font-size="12" font-weight="600">31 DAYS · ICT (UTC+7)</text><text class="muted" x="30" y="51" font-size="14">2026-11-10 — 2026-12-10</text></g>
 <g transform="translate(0 128)" font-family="system-ui,sans-serif" class="muted"><text x="30" y="36" font-size="17" font-weight="600" class="fg">Daily contributions</text>
-<g class="metric0" font-family="system-ui,sans-serif" transform="translate(30 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">CONTRIBUTIONS</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">560</text></g>
-<g class="metric1" font-family="system-ui,sans-serif" transform="translate(348 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">ACTIVE DAYS</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">13/31</text></g>
+<g class="metric0" font-family="system-ui,sans-serif" transform="translate(30 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">CONTRIBUTIONS</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">565</text></g>
+<g class="metric1" font-family="system-ui,sans-serif" transform="translate(348 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">ACTIVE DAYS</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">14/31</text></g>
 <g class="metric2" font-family="system-ui,sans-serif" transform="translate(666 -68)"><rect class="metric" width="304" height="62" rx="9"/><text class="muted" x="14" y="20" font-size="13">PEAK DAY</text><text class="value" x="14" y="46" font-size="25" font-weight="bold">227</text></g>
 <path class="grid" d="M70 214.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="218.00" text-anchor="end" font-size="13">0</text>
 <path class="grid" d="M70 178.50H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="182.50" text-anchor="end" font-size="13">57</text>
 <path class="grid" d="M70 143.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="147.00" text-anchor="end" font-size="13">114</text>
 <path class="grid" d="M70 107.50H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="111.50" text-anchor="end" font-size="13">171</text>
 <path class="grid" d="M70 72.00H960" stroke="#334155" stroke-dasharray="3 5"/><text x="58" y="76.00" text-anchor="end" font-size="13">228</text>
-<polygon class="series" points="70,214 70.00,214.00 99.67,214.00 129.33,214.00 159.00,210.89 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,214.00 485.33,212.75 515.00,214.00 544.67,214.00 574.33,214.00 604.00,213.38 633.67,73.87 663.33,72.62 693.00,199.05 722.67,210.26 752.33,192.20 782.00,213.38 811.67,202.17 841.33,207.77 871.00,214.00 900.67,211.51 930.33,213.38 960.00,214.00 960,214" fill="url(#area)"/>
-<polyline class="series" points="70.00,214.00 99.67,214.00 129.33,214.00 159.00,210.89 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,214.00 485.33,212.75 515.00,214.00 544.67,214.00 574.33,214.00 604.00,213.38 633.67,73.87 663.33,72.62 693.00,199.05 722.67,210.26 752.33,192.20 782.00,213.38 811.67,202.17 841.33,207.77 871.00,214.00 900.67,211.51 930.33,213.38 960.00,214.00" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline class="flow halo" points="70.00,214.00 99.67,214.00 129.33,214.00 159.00,210.89 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,214.00 485.33,212.75 515.00,214.00 544.67,214.00 574.33,214.00 604.00,213.38 633.67,73.87 663.33,72.62 693.00,199.05 722.67,210.26 752.33,192.20 782.00,213.38 811.67,202.17 841.33,207.77 871.00,214.00 900.67,211.51 930.33,213.38 960.00,214.00" fill="none" stroke="#38bdf8" stroke-opacity=".2" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline class="flow core" points="70.00,214.00 99.67,214.00 129.33,214.00 159.00,210.89 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,214.00 485.33,212.75 515.00,214.00 544.67,214.00 574.33,214.00 604.00,213.38 633.67,73.87 663.33,72.62 693.00,199.05 722.67,210.26 752.33,192.20 782.00,213.38 811.67,202.17 841.33,207.77 871.00,214.00 900.67,211.51 930.33,213.38 960.00,214.00" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="70.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-09: 0</title></circle>
-<circle cx="99.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-10: 0</title></circle>
-<circle cx="129.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-11: 0</title></circle>
-<circle cx="159.00" cy="210.89" r="3" class="point" fill="#2dd4bf"><title>2026-11-12: 5</title></circle>
-<circle cx="188.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-13: 0</title></circle>
-<circle cx="218.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-14: 0</title></circle>
-<circle cx="248.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-15: 0</title></circle>
-<circle cx="277.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-16: 0</title></circle>
-<circle cx="307.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-17: 0</title></circle>
-<circle cx="337.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-18: 0</title></circle>
-<circle cx="366.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-19: 0</title></circle>
-<circle cx="396.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-20: 0</title></circle>
-<circle cx="426.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-21: 0</title></circle>
-<circle cx="455.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-22: 0</title></circle>
-<circle cx="485.33" cy="212.75" r="3" class="point" fill="#2dd4bf"><title>2026-11-23: 2</title></circle>
-<circle cx="515.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-24: 0</title></circle>
-<circle cx="544.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-25: 0</title></circle>
-<circle cx="574.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-26: 0</title></circle>
-<circle cx="604.00" cy="213.38" r="3" class="point" fill="#2dd4bf"><title>2026-11-27: 1</title></circle>
-<circle cx="633.67" cy="73.87" r="3" class="point" fill="#2dd4bf"><title>2026-11-28: 225</title></circle>
-<circle cx="663.33" cy="72.62" r="3" class="point" fill="#2dd4bf"><title>2026-11-29: 227</title></circle>
-<circle cx="693.00" cy="199.05" r="3" class="point" fill="#2dd4bf"><title>2026-11-30: 24</title></circle>
-<circle cx="722.67" cy="210.26" r="3" class="point" fill="#2dd4bf"><title>2026-12-01: 6</title></circle>
-<circle cx="752.33" cy="192.20" r="3" class="point" fill="#2dd4bf"><title>2026-12-02: 35</title></circle>
-<circle cx="782.00" cy="213.38" r="3" class="point" fill="#2dd4bf"><title>2026-12-03: 1</title></circle>
-<circle cx="811.67" cy="202.17" r="3" class="point" fill="#2dd4bf"><title>2026-12-04: 19</title></circle>
-<circle cx="841.33" cy="207.77" r="3" class="point" fill="#2dd4bf"><title>2026-12-05: 10</title></circle>
-<circle cx="871.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-12-06: 0</title></circle>
-<circle cx="900.67" cy="211.51" r="3" class="point" fill="#2dd4bf"><title>2026-12-07: 4</title></circle>
-<circle cx="930.33" cy="213.38" r="3" class="point" fill="#2dd4bf"><title>2026-12-08: 1</title></circle>
-<circle cx="960.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-12-09: 0</title></circle>
-<text x="70.00" y="240" text-anchor="middle" font-size="13">Nov 09</text>
-<text x="277.67" y="240" text-anchor="middle" font-size="13">Nov 16</text>
-<text x="485.33" y="240" text-anchor="middle" font-size="13">Nov 23</text>
-<text x="693.00" y="240" text-anchor="middle" font-size="13">Nov 30</text>
-<text x="960.00" y="240" text-anchor="middle" font-size="13">Dec 09</text>
+<polygon class="series" points="70,214 70.00,214.00 99.67,214.00 129.33,210.89 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,212.75 485.33,214.00 515.00,214.00 544.67,214.00 574.33,213.38 604.00,73.87 633.67,72.62 663.33,199.05 693.00,210.26 722.67,192.20 752.33,213.38 782.00,202.17 811.67,207.77 841.33,214.00 871.00,211.51 900.67,213.38 930.33,214.00 960.00,210.89 960,214" fill="url(#area)"/>
+<polyline class="series" points="70.00,214.00 99.67,214.00 129.33,210.89 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,212.75 485.33,214.00 515.00,214.00 544.67,214.00 574.33,213.38 604.00,73.87 633.67,72.62 663.33,199.05 693.00,210.26 722.67,192.20 752.33,213.38 782.00,202.17 811.67,207.77 841.33,214.00 871.00,211.51 900.67,213.38 930.33,214.00 960.00,210.89" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline class="flow halo" points="70.00,214.00 99.67,214.00 129.33,210.89 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,212.75 485.33,214.00 515.00,214.00 544.67,214.00 574.33,213.38 604.00,73.87 633.67,72.62 663.33,199.05 693.00,210.26 722.67,192.20 752.33,213.38 782.00,202.17 811.67,207.77 841.33,214.00 871.00,211.51 900.67,213.38 930.33,214.00 960.00,210.89" fill="none" stroke="#38bdf8" stroke-opacity=".2" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline class="flow core" points="70.00,214.00 99.67,214.00 129.33,210.89 159.00,214.00 188.67,214.00 218.33,214.00 248.00,214.00 277.67,214.00 307.33,214.00 337.00,214.00 366.67,214.00 396.33,214.00 426.00,214.00 455.67,212.75 485.33,214.00 515.00,214.00 544.67,214.00 574.33,213.38 604.00,73.87 633.67,72.62 663.33,199.05 693.00,210.26 722.67,192.20 752.33,213.38 782.00,202.17 811.67,207.77 841.33,214.00 871.00,211.51 900.67,213.38 930.33,214.00 960.00,210.89" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-10: 0</title></circle>
+<circle cx="99.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-11: 0</title></circle>
+<circle cx="129.33" cy="210.89" r="3" class="point" fill="#2dd4bf"><title>2026-11-12: 5</title></circle>
+<circle cx="159.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-13: 0</title></circle>
+<circle cx="188.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-14: 0</title></circle>
+<circle cx="218.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-15: 0</title></circle>
+<circle cx="248.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-16: 0</title></circle>
+<circle cx="277.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-17: 0</title></circle>
+<circle cx="307.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-18: 0</title></circle>
+<circle cx="337.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-19: 0</title></circle>
+<circle cx="366.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-20: 0</title></circle>
+<circle cx="396.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-21: 0</title></circle>
+<circle cx="426.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-22: 0</title></circle>
+<circle cx="455.67" cy="212.75" r="3" class="point" fill="#2dd4bf"><title>2026-11-23: 2</title></circle>
+<circle cx="485.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-24: 0</title></circle>
+<circle cx="515.00" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-25: 0</title></circle>
+<circle cx="544.67" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-11-26: 0</title></circle>
+<circle cx="574.33" cy="213.38" r="3" class="point" fill="#2dd4bf"><title>2026-11-27: 1</title></circle>
+<circle cx="604.00" cy="73.87" r="3" class="point" fill="#2dd4bf"><title>2026-11-28: 225</title></circle>
+<circle cx="633.67" cy="72.62" r="3" class="point" fill="#2dd4bf"><title>2026-11-29: 227</title></circle>
+<circle cx="663.33" cy="199.05" r="3" class="point" fill="#2dd4bf"><title>2026-11-30: 24</title></circle>
+<circle cx="693.00" cy="210.26" r="3" class="point" fill="#2dd4bf"><title>2026-12-01: 6</title></circle>
+<circle cx="722.67" cy="192.20" r="3" class="point" fill="#2dd4bf"><title>2026-12-02: 35</title></circle>
+<circle cx="752.33" cy="213.38" r="3" class="point" fill="#2dd4bf"><title>2026-12-03: 1</title></circle>
+<circle cx="782.00" cy="202.17" r="3" class="point" fill="#2dd4bf"><title>2026-12-04: 19</title></circle>
+<circle cx="811.67" cy="207.77" r="3" class="point" fill="#2dd4bf"><title>2026-12-05: 10</title></circle>
+<circle cx="841.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-12-06: 0</title></circle>
+<circle cx="871.00" cy="211.51" r="3" class="point" fill="#2dd4bf"><title>2026-12-07: 4</title></circle>
+<circle cx="900.67" cy="213.38" r="3" class="point" fill="#2dd4bf"><title>2026-12-08: 1</title></circle>
+<circle cx="930.33" cy="214.00" r="3" class="point" fill="#2dd4bf"><title>2026-12-09: 0</title></circle>
+<circle cx="960.00" cy="210.89" r="3" class="point" fill="#2dd4bf"><title>2026-12-10: 5</title></circle>
+<text x="70.00" y="240" text-anchor="middle" font-size="13">Nov 10</text>
+<text x="277.67" y="240" text-anchor="middle" font-size="13">Nov 17</text>
+<text x="485.33" y="240" text-anchor="middle" font-size="13">Nov 24</text>
+<text x="693.00" y="240" text-anchor="middle" font-size="13">Dec 01</text>
+<text x="960.00" y="240" text-anchor="middle" font-size="13">Dec 10</text>
 <text x="70" y="260" font-size="12" font-weight="600" class="source">DAILY PRESENCE</text><text x="960" y="260" text-anchor="end" font-size="12" class="source">Filled = contribution day</text>
-<rect class="day-off" x="70.00" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-09: 0</title></rect>
-<rect class="day-off" x="98.71" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-10: 0</title></rect>
-<rect class="day-off" x="127.42" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-11: 0</title></rect>
-<rect class="day-on" x="156.13" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-12: 5</title></rect>
-<rect class="day-off" x="184.84" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-13: 0</title></rect>
-<rect class="day-off" x="213.55" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-14: 0</title></rect>
-<rect class="day-off" x="242.26" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-15: 0</title></rect>
-<rect class="day-off" x="270.97" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-16: 0</title></rect>
-<rect class="day-off" x="299.68" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-17: 0</title></rect>
-<rect class="day-off" x="328.39" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-18: 0</title></rect>
-<rect class="day-off" x="357.10" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-19: 0</title></rect>
-<rect class="day-off" x="385.81" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-20: 0</title></rect>
-<rect class="day-off" x="414.52" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-21: 0</title></rect>
-<rect class="day-off" x="443.23" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-22: 0</title></rect>
-<rect class="day-on" x="471.94" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-23: 2</title></rect>
-<rect class="day-off" x="500.65" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-24: 0</title></rect>
-<rect class="day-off" x="529.35" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-25: 0</title></rect>
-<rect class="day-off" x="558.06" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-26: 0</title></rect>
-<rect class="day-on" x="586.77" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-27: 1</title></rect>
-<rect class="day-on" x="615.48" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-28: 225</title></rect>
-<rect class="day-on" x="644.19" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-29: 227</title></rect>
-<rect class="day-on" x="672.90" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-30: 24</title></rect>
-<rect class="day-on" x="701.61" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-01: 6</title></rect>
-<rect class="day-on" x="730.32" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-02: 35</title></rect>
-<rect class="day-on" x="759.03" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-03: 1</title></rect>
-<rect class="day-on" x="787.74" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-04: 19</title></rect>
-<rect class="day-on" x="816.45" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-05: 10</title></rect>
-<rect class="day-off" x="845.16" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-06: 0</title></rect>
-<rect class="day-on" x="873.87" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-07: 4</title></rect>
-<rect class="day-on" x="902.58" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-08: 1</title></rect>
-<rect class="day-off" x="931.29" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-09: 0</title></rect>
+<rect class="day-off" x="70.00" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-10: 0</title></rect>
+<rect class="day-off" x="98.71" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-11: 0</title></rect>
+<rect class="day-on" x="127.42" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-12: 5</title></rect>
+<rect class="day-off" x="156.13" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-13: 0</title></rect>
+<rect class="day-off" x="184.84" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-14: 0</title></rect>
+<rect class="day-off" x="213.55" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-15: 0</title></rect>
+<rect class="day-off" x="242.26" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-16: 0</title></rect>
+<rect class="day-off" x="270.97" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-17: 0</title></rect>
+<rect class="day-off" x="299.68" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-18: 0</title></rect>
+<rect class="day-off" x="328.39" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-19: 0</title></rect>
+<rect class="day-off" x="357.10" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-20: 0</title></rect>
+<rect class="day-off" x="385.81" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-21: 0</title></rect>
+<rect class="day-off" x="414.52" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-22: 0</title></rect>
+<rect class="day-on" x="443.23" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-23: 2</title></rect>
+<rect class="day-off" x="471.94" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-24: 0</title></rect>
+<rect class="day-off" x="500.65" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-25: 0</title></rect>
+<rect class="day-off" x="529.35" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-26: 0</title></rect>
+<rect class="day-on" x="558.06" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-27: 1</title></rect>
+<rect class="day-on" x="586.77" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-28: 225</title></rect>
+<rect class="day-on" x="615.48" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-29: 227</title></rect>
+<rect class="day-on" x="644.19" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-11-30: 24</title></rect>
+<rect class="day-on" x="672.90" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-01: 6</title></rect>
+<rect class="day-on" x="701.61" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-02: 35</title></rect>
+<rect class="day-on" x="730.32" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-03: 1</title></rect>
+<rect class="day-on" x="759.03" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-04: 19</title></rect>
+<rect class="day-on" x="787.74" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-05: 10</title></rect>
+<rect class="day-off" x="816.45" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-06: 0</title></rect>
+<rect class="day-on" x="845.16" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-07: 4</title></rect>
+<rect class="day-on" x="873.87" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-08: 1</title></rect>
+<rect class="day-off" x="902.58" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-09: 0</title></rect>
+<rect class="day-on" x="931.29" y="268" width="24" height="9" rx="3" stroke-width=".7"><title>Daily presence: 2026-12-10: 5</title></rect>
 <text x="970" y="298" text-anchor="end" font-size="12" class="source">GITHUB PUBLIC CALENDAR · ICT DATE WINDOW</text></g>
-<circle class="pulse" transform="translate(0 128)" cx="960.00" cy="214.00" r="6" fill="none" stroke="#0891b2"/></svg>
+<circle class="pulse" transform="translate(0 128)" cx="960.00" cy="210.89" r="6" fill="none" stroke="#0891b2"/></svg>
