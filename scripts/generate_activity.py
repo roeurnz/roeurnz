@@ -6,6 +6,8 @@ import datetime as dt
 import html
 import re
 import math
+import logging
+from itertools import groupby
 import time
 import tempfile
 from validate_svg import validate
@@ -49,22 +51,25 @@ def parse_calendar(document, dates):
     parser = Calendar()
     parser.feed(document)
     parser.close()
+    missing = [d.isoformat() for d in dates if d.isoformat() not in parser.cells]
+    if missing:
+        raise ValueError("Missing contribution days: " + ", ".join(missing))
     result = {}
     for date in dates:
         key = date.isoformat()
-        if key not in parser.cells:
-            raise ValueError("Missing contribution day: " + key)
         cell_id, raw = parser.cells[key]
-        if raw is not None and re.fullmatch(r"\d+", raw):
+        if raw is not None:
+            if not re.fullmatch(r"[0-9]+", raw):
+                raise ValueError("Invalid count: " + key)
             count = int(raw)
         else:
             label = parser.labels.get(cell_id, "").strip()
-            match = re.match(r"^(No|[\d,]+) contributions?\b", label, re.I)
+            match = re.match(r"^(No|[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+) contributions?\b", label, re.I)
             if not match:
                 raise ValueError("Unrecognized contribution label: " + key)
             count = 0 if match[1].lower() == "no" else int(match[1].replace(",", ""))
         if count < 0 or count > 1000000:
-            raise ValueError("Invalid count")
+            raise ValueError("Invalid count: " + key)
         result[date] = count
     return result
 
@@ -87,17 +92,29 @@ def fetch_once(dates):
             raise ValueError("Unexpected response size")
     return parse_calendar(data.decode("utf-8"), dates)
 
-def fetch(dates):
+def fetch_year(dates):
+    span = f"{dates[0]} through {dates[-1]}"
+    logging.info("Requesting GitHub contributions %s", span)
     for attempt in range(3):
         try:
             return fetch_once(dates)
-        except urllib.error.HTTPError as exc:
-            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            logging.warning("Calendar %s, attempt %d/3 failed: %s", span, attempt + 1, exc)
+            if attempt == 2 or isinstance(exc, ValueError):
                 raise
-        except (urllib.error.URLError, TimeoutError):
-            if attempt == 2:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                 raise
         time.sleep(2 ** (attempt + 1))
+
+
+def fetch(dates):
+    """GitHub can return only the end year for a cross-year query."""
+    counts = {}
+    for _, days in groupby(sorted(dates), key=lambda day: day.year):
+        counts.update(fetch_year(list(days)))
+    if counts.keys() != set(dates) or len(counts) != len(dates):
+        raise ValueError("Merged calendar does not match requested dates")
+    return counts
 
 
 def activity_dates(now):
@@ -191,4 +208,5 @@ def main():
             temporary.unlink(missing_ok=True)
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     main()
